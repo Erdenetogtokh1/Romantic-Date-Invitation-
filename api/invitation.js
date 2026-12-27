@@ -49,6 +49,15 @@ export async function handleInvitation(req, res, recipient) {
     return finish(400, 'origin');
   }
 
+  const form = { _subject: 'Болзооны урилгад хариу ирлээ ❤️', message };
+  // Нийтэлсэн урилгын хаягт баталгаажсан нийтийн маягт. Илгээлтийг хөтөч гүйцээнэ.
+  if (req.headers.host === 'romantic-date-invitation-mocha.vercel.app') {
+    if (origin !== 'https://' + req.headers.host) return finish(400, 'origin');
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ formId: 'b806dde550b262ee6020f6559a2fbc24', form }));
+    return;
+  }
+
   try {
     const response = await fetch('https://formsubmit.co/ajax/' + address, {
       method: 'POST',
@@ -58,7 +67,7 @@ export async function handleInvitation(req, res, recipient) {
         Origin: origin,
         Referer: origin + '/',
       },
-      body: JSON.stringify({ _subject: 'Болзооны урилгад хариу ирлээ ❤️', message }),
+      body: JSON.stringify(form),
       signal: AbortSignal.timeout(12000),
     });
     // Үйлчилгээний хариунд хувийн мэдээлэл байж болох тул зөвхөн алдааны төрлийг буцаана.

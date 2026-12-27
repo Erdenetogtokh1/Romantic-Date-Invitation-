@@ -1,35 +1,29 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 
+const START_SECONDS = 14;
+
 interface Props {
-  audioUrl?: string;
+  audioUrl: string;
 }
 
-export default function AudioPlayer({ 
-  audioUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" 
-}: Props) {
+export default function AudioPlayer({ audioUrl }: Props) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  useEffect(() => {
-    // Хөтөч зөвшөөрвөл хөгжмийг автоматаар тоглуулна
-    if (audioRef.current) {
-      audioRef.current.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+  const play = (audio: HTMLAudioElement, restart = false) => {
+    if (restart || audio.currentTime < START_SECONDS) {
+      audio.currentTime = START_SECONDS;
     }
-  }, []);
+    audio.play().catch(() => setIsPlaying(false));
+  };
 
   const togglePlay = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) play(audio);
+    else audio.pause();
   };
 
   const toggleMute = (e: React.MouseEvent) => {
@@ -42,7 +36,8 @@ export default function AudioPlayer({
 
   return (
     <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
-      <div 
+      <button
+        type="button"
         onClick={togglePlay}
         title={isPlaying ? "Хөгжмийг түр зогсоох" : "Хөгжим тоглуулах"}
         className="h-10 px-3 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5 select-none"
@@ -58,23 +53,27 @@ export default function AudioPlayer({
             <span className="hidden sm:inline text-[11px]">Хөгжим тоглуулах</span>
           </>
         )}
-        
-        {isPlaying && (
-          <button 
+      </button>
+      {isPlaying && (
+          <button
             type="button"
+            aria-label={isMuted ? "Дууг нээх" : "Дууг хаах"}
             onClick={toggleMute}
-            className="ml-1 p-1 hover:text-white text-white/60 transition-colors"
+            className="p-3 rounded-full bg-black/40 hover:text-white text-white/80 transition-colors"
           >
             {isMuted ? <VolumeX size={12} /> : <Volume2 size={12} />}
           </button>
-        )}
-      </div>
+      )}
 
-      <audio 
-        ref={audioRef} 
-        src={audioUrl} 
-        loop 
-        id="romantic-audio-player" 
+      <audio
+        ref={audioRef}
+        src={audioUrl}
+        preload="metadata"
+        onLoadedMetadata={event => play(event.currentTarget, true)}
+        onEnded={event => play(event.currentTarget, true)}
+        onPlaying={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        id="romantic-audio-player"
       />
     </div>
   );

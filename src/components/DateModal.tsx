@@ -1,33 +1,36 @@
+import TimePicker from './TimePicker';
+import { isUpcoming } from '../meeting';
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { CalendarHeart, X, Sparkles, Check } from 'lucide-react';
 import { format, addDays, nextSaturday } from 'date-fns';
 
 interface Props {
-  isOpen: boolean;
+  currentTime: string;
   onClose: () => void;
   currentDate: string | null;
-  onSelectDate: (dateIso: string) => void;
+  onSelectDate: (dateIso: string, time: string) => void;
   title?: string;
 }
 
 export default function DateModal({
-  isOpen,
+  currentTime,
   onClose,
   currentDate,
   onSelectDate,
-  title = "Болзох өдрөө сонгоорой ❤️"
+  title = "Болзох өдөр, цаг ❤️"
 }: Props) {
   const [selectedDateStr, setSelectedDateStr] = useState<string>(
     currentDate ? format(new Date(currentDate), 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd')
   );
 
-  if (!isOpen) return null;
+  const [time, setTime] = useState(currentTime);
+  const date = selectedDateStr ? selectedDateStr + 'T12:00:00' : null;
+  const ready = isUpcoming(date, time);
 
   const handleSave = () => {
-    if (selectedDateStr) {
-      const parsed = new Date(selectedDateStr + 'T12:00:00');
-      onSelectDate(parsed.toISOString());
+    if (date && isUpcoming(date, time)) {
+      onSelectDate(new Date(date).toISOString(), time);
       onClose();
     }
   };
@@ -49,7 +52,7 @@ export default function DateModal({
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        className="w-full max-w-md bg-neutral-900/90 border border-white/20 rounded-[28px] p-6 text-white shadow-2xl relative overflow-hidden"
+        className="w-full max-w-md bg-neutral-900/90 border border-white/20 rounded-[28px] p-6 text-white shadow-2xl relative max-h-[90dvh] overflow-y-auto"
       >
         {/* Арын гэрэлтүүлэг */}
         <div className="absolute -top-10 -right-10 w-32 h-32 bg-[var(--color-romantic-500)]/20 rounded-full blur-2xl pointer-events-none" />
@@ -68,7 +71,7 @@ export default function DateModal({
         </div>
 
         <p className="text-sm text-white/70 mb-6 font-medium">
-          Хэзээ болзохоо сонгоорой. Дараа нь тохиргоо эсвэл хуанлиас өдрөө өөрчилж болно.
+          Хэзээ болзохоо сонгоорой. Дараа нь хуанлиас өдөр, цагаа өөрчилж болно.
         </p>
 
         {/* Огноо оруулах талбар */}
@@ -117,8 +120,8 @@ export default function DateModal({
           </div>
         </div>
 
-        {/* Үйлдлийн товчлуурууд */}
-        <div className="flex gap-3">
+        <TimePicker value={time} onChange={setTime} invalid={Boolean(date && time && !ready)} />
+        <div className="mt-5 flex gap-3">
           <button
             type="button"
             onClick={onClose}
@@ -129,7 +132,8 @@ export default function DateModal({
           <button
             type="button"
             onClick={handleSave}
-            className="flex-1 py-3.5 rounded-full bg-[var(--color-romantic-400)] hover:bg-[var(--color-romantic-500)] font-bold text-sm text-white shadow-lg shadow-[var(--color-romantic-500)]/30 transition-all flex items-center justify-center gap-2 active:scale-95"
+            disabled={!ready}
+            className="disabled:opacity-40 flex-1 py-3.5 rounded-full bg-[var(--color-romantic-400)] hover:bg-[var(--color-romantic-500)] font-bold text-sm text-white shadow-lg shadow-[var(--color-romantic-500)]/30 transition-all flex items-center justify-center gap-2 active:scale-95"
           >
             <Check size={18} /> Батлах
           </button>

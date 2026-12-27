@@ -1,11 +1,13 @@
+import type { DatePlan } from '../types';
 import { mn } from 'date-fns/locale/mn';
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Settings, X, Save, RotateCcw, Heart, Calendar, Phone, User } from 'lucide-react';
+import { Settings, X, Save, RotateCcw, Heart, Calendar, User } from 'lucide-react';
 import { DateAppConfig, saveAppConfig, resetAppConfig } from '../config/dateConfig';
 import { format } from 'date-fns';
 
 interface Props {
+  plan: DatePlan;
   isOpen: boolean;
   onClose: () => void;
   config: DateAppConfig;
@@ -14,6 +16,7 @@ interface Props {
 }
 
 export default function SettingsModal({
+  plan,
   isOpen,
   onClose,
   config,
@@ -100,28 +103,10 @@ export default function SettingsModal({
             />
           </div>
 
-          {/* WhatsApp дугаар */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-              <Phone size={14} className="text-[var(--color-romantic-400)]" /> WhatsApp дугаар (улсын кодтой)
-            </label>
-            <input
-              type="text"
-              required
-              value={formData.whatsAppNumber}
-              onChange={(e) => setFormData({ ...formData, whatsAppNumber: e.target.value })}
-              placeholder="Жишээ нь +976 9911 2233"
-              className="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-3 text-white text-base font-mono outline-none focus:border-[var(--color-romantic-400)] transition-colors"
-            />
-            <span className="text-[11px] text-white/50 block">
-              Жишээ дугаар <code className="text-white/80">+91 98765 43210</code>. Үүнийг өөрийн WhatsApp дугаараар солиорой.
-            </span>
-          </div>
-
           {/* Болзох өдрийг сонгох товч */}
           <div className="space-y-1.5 pt-2">
             <label className="text-xs font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-              <Calendar size={14} className="text-[var(--color-romantic-400)]" /> Болзох өдөр
+              <Calendar size={14} className="text-[var(--color-romantic-400)]" /> Болзох өдөр, цаг
             </label>
             <div className="flex items-center gap-3">
               <button
@@ -133,9 +118,9 @@ export default function SettingsModal({
                 className="flex-1 py-3 px-4 rounded-xl bg-black/40 border border-white/20 text-left text-sm font-semibold hover:border-[var(--color-romantic-400)] transition-colors flex items-center justify-between"
               >
                 <span>
-                  {formData.specialDate 
-                    ? format(new Date(formData.specialDate), 'yyyy оны M-р сарын d, EEEE', { locale: mn })
-                    : "Өдөр сонгоогүй байна"}
+                  {plan.date
+                    ? format(new Date(plan.date), 'yyyy оны M-р сарын d, EEEE', { locale: mn })
+                    : "Өдөр сонгоогүй байна"} {plan.time}
                 </span>
                 <span className="text-xs text-[var(--color-romantic-300)] underline">Солих</span>
               </button>

@@ -8,32 +8,21 @@ import AskingScreen from './components/AskingScreen';
 import YesCelebrationScreen from './components/YesCelebrationScreen';
 import DateSelectionScreen from './components/DateSelectionScreen';
 import ActivitySelectionScreen from './components/ActivitySelectionScreen';
-import PreferencesScreen from './components/PreferencesScreen';
 import SmileScreen from './components/SmileScreen';
 import SummaryScreen from './components/SummaryScreen';
 import AudioPlayer from './components/AudioPlayer';
-import Watermark from './components/Watermark';
 import DateModal from './components/DateModal';
 import SettingsModal from './components/SettingsModal';
 import ExportModal from './components/ExportModal';
+
+const SHOW_SETTINGS = false;
 
 // Өмнөх хувилбарт хадгалсан сонголтууд
 const previousLabels: Record<string, string> = {
   "Movie": "Кино үзэх",
   "Park": "Цэцэрлэгт хүрээлэнгээр зугаалах",
   "Restaurant": "Ресторанд хооллох",
-  "Shopping": "Дэлгүүр хэсэх",
   "Surprise Me": "Намайг гайхшруулаарай",
-  "🍿 Movie + Food": "🍿 Кино үзээд хооллох",
-  "🌳 Long Walk": "🌳 Удаан алхах",
-  "🍕 Dinner Date": "🍕 Хамт оройн хоол идэх",
-  "🛍️ Shopping": "🛍️ Дэлгүүр хэсэх",
-  "☕ Café + Talking": "☕ Кофе ууж ярилцах",
-  "🎮 Games + Fun": "🎮 Хамт тоглож хөгжилдөх",
-  "📸 Photos Together": "📸 Хамтдаа зураг авахуулах",
-  "🌆 Evening Out": "🌆 Орой гадуур зугаалах",
-  "🥰 Just Spend Time Together": "🥰 Зүгээр л хамт байх",
-  "✨ Something Completely Random": "✨ Санаанд орсон зүйлээ хийх"
 };
 
 function ImagePreloader() {
@@ -61,23 +50,29 @@ export default function App() {
   const [isExportOpen, setIsExportOpen] = useState(false);
 
   useEffect(() => {
-    const savedStep = localStorage.getItem('love_project_step') as AppStep;
+    const savedStep = localStorage.getItem('love_project_step') as AppStep | 'preferences';
     const savedPlan = localStorage.getItem('love_project_plan');
     const initialConfig = getAppConfig();
     setConfig(initialConfig);
     
     if (savedStep && savedPlan) {
+      const restored: DatePlan = JSON.parse(savedPlan);
+      const activities = restored.activities
+        .filter(value => value !== 'Shopping' && value !== 'Дэлгүүр хэсэх')
+        .map(value => previousLabels[value] ?? value);
       if (savedStep === 'yesCelebration' || savedStep === 'confirmed') {
-        setStep('asking'); 
+        setStep('asking');
+      } else if (savedStep === 'preferences' ||
+        (!activities.length && (savedStep === 'summary' || savedStep === 'smileScreen'))) {
+        setStep('activitySelection');
       } else {
         setStep(savedStep);
       }
-      const restored: DatePlan = JSON.parse(savedPlan);
-      const translate = (value: string) => previousLabels[value] ?? value;
       setPlan({
-        ...restored,
-        activities: restored.activities.map(translate),
-        preferences: restored.preferences.map(translate),
+        ...INITIAL_PLAN,
+        date: restored.date,
+        time: restored.time ?? '',
+        activities,
       });
     } else if (initialConfig.specialDate) {
       setPlan(prev => ({ ...prev, date: initialConfig.specialDate }));
@@ -102,8 +97,8 @@ export default function App() {
     setPlan(prev => ({ ...prev, ...updates }));
   };
 
-  const handleSelectDateFromModal = (dateIso: string) => {
-    updatePlan({ date: dateIso });
+  const handleSelectDateFromModal = (dateIso: string, time: string) => {
+    updatePlan({ date: dateIso, time });
   };
 
   const handleConfigChange = (newConfig: DateAppConfig) => {
@@ -141,23 +136,25 @@ export default function App() {
       
       {/* Зүүн дээд булангийн хэрэгслүүд */}
       <div className="fixed top-4 left-4 z-40 flex items-center gap-2">
-        <button
-          onClick={() => setIsSettingsOpen(true)}
-          title="Нэр болон WhatsApp дугаараа тохируулах"
-          className="h-10 px-3.5 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:scale-105 transition-all shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5"
-        >
-          <Settings size={15} className="text-[var(--color-romantic-300)]" />
-          <span className="hidden sm:inline">Тохиргоо</span>
-        </button>
+        {SHOW_SETTINGS && (
+          <button
+            onClick={() => setIsSettingsOpen(true)}
+            title="Урилгын тохиргоо"
+            className="h-10 px-3.5 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:scale-105 transition-all shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5"
+          >
+            <Settings size={15} className="text-[var(--color-romantic-300)]" />
+            <span className="hidden sm:inline">Тохиргоо</span>
+          </button>
+        )}
 
         <button
           onClick={() => setIsDateModalOpen(true)}
-          title="Болзох өдрөө сонгох эсвэл өөрчлөх"
+          title="Болзох өдөр, цагаа сонгох"
           className="h-10 px-3.5 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:scale-105 transition-all shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5"
         >
           <CalendarHeart size={15} className="text-[var(--color-romantic-300)]" />
           <span className="hidden sm:inline">
-            {plan.date ? 'Өдөр солих' : 'Өдөр сонгох'}
+            {plan.time || 'Өдөр, цаг'}
           </span>
         </button>
 
@@ -172,21 +169,19 @@ export default function App() {
       </div>
 
       {/* Баруун дээд булангийн хөгжим тоглуулагч */}
-      <AudioPlayer audioUrl={config.audioUrl} />
-
-      {/* Бүтээгчийн нэр */}
-      <Watermark />
+      {config.audioUrl && <AudioPlayer key={config.audioUrl} audioUrl={config.audioUrl} />}
 
       {/* Цонхнууд */}
-      <DateModal
-        isOpen={isDateModalOpen}
+      {isDateModalOpen && <DateModal
+        currentTime={plan.time}
         onClose={() => setIsDateModalOpen(false)}
         currentDate={plan.date}
         onSelectDate={handleSelectDateFromModal}
-      />
+      />}
 
       <SettingsModal
-        isOpen={isSettingsOpen}
+        plan={plan}
+        isOpen={SHOW_SETTINGS && isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
         config={config}
         onConfigChange={handleConfigChange}
@@ -218,7 +213,7 @@ export default function App() {
               />
             )}
             {step === 'dateSelection' && (
-              <DateSelectionScreen 
+              <DateSelectionScreen
                 key="dateSelection" 
                 plan={plan} 
                 updatePlan={updatePlan} 
@@ -231,18 +226,8 @@ export default function App() {
                 key="activitySelection" 
                 plan={plan} 
                 updatePlan={updatePlan} 
-                onNext={() => nextStep('preferences')}
-                onBack={() => setStep('dateSelection')}
-              />
-            )}
-            {step === 'preferences' && (
-              <PreferencesScreen 
-                key="preferences" 
-                plan={plan} 
-                config={config} 
-                updatePlan={updatePlan} 
                 onNext={() => nextStep('smileScreen')}
-                onBack={() => setStep('activitySelection')}
+                onBack={() => setStep('dateSelection')}
               />
             )}
             {step === 'smileScreen' && (
@@ -250,7 +235,7 @@ export default function App() {
                 key="smileScreen" 
                 config={config} 
                 onNext={() => nextStep('summary')}
-                onBack={() => setStep('preferences')}
+                onBack={() => setStep('activitySelection')}
               />
             )}
             {step === 'summary' && (
@@ -258,6 +243,7 @@ export default function App() {
                 key="summary" 
                 plan={plan} 
                 config={config} 
+                onEditDate={() => setIsDateModalOpen(true)}
                 onConfirm={() => nextStep('confirmed')}
                 onReset={reset}
                 onBack={() => setStep('smileScreen')}

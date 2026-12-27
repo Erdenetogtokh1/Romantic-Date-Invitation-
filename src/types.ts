@@ -3,7 +3,6 @@ export type AppStep =
   | 'yesCelebration'
   | 'dateSelection'
   | 'activitySelection'
-  | 'preferences'
   | 'specialQuestion'
   | 'smileScreen'
   | 'summary'
@@ -11,16 +10,14 @@ export type AppStep =
 
 export interface DatePlan {
   date: string | null; // Хөтөчид хадгалахад тохиромжтой ISO огноо
+  time: string;
   activities: string[];
-  preferences: string[];
-  customPreference: string;
   special: string;
 }
 
 export const INITIAL_PLAN: DatePlan = {
   date: null,
+  time: '',
   activities: [],
-  preferences: [],
-  customPreference: '',
   special: '',
 };

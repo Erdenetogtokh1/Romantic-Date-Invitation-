@@ -1,12 +1,11 @@
 /**
  * ============================================================================
  * БОЛЗООНЫ УРИЛГЫН ТОХИРГОО
- * Бүтээсэн хүн · Nikhil Chauhan
  * ============================================================================
  * 
  * Доорх утгуудыг өөрчилж хайртай хүндээ зориулсан урилга бэлдээрэй.
  * 
- * Нэр, дугаар, өдрийг урилгын тохиргооноос бас өөрчилж болно.
+ * Нэр, өдрийг урилгын тохиргооноос бас өөрчилж болно.
  */
 
 export interface DateAppConfig {
@@ -15,13 +14,6 @@ export interface DateAppConfig {
 
   /** Илгээгчийн нэр */
   senderName: string;
-
-  /** 
-   * Болзооны төлөвлөгөөг хүлээн авах WhatsApp дугаар.
-   * Улсын кодыг оруулна. Жишээ нь +97699112233.
-   * Анхны дугаар нь жишээ юм.
-   */
-  whatsAppNumber: string;
 
   /** 
    * Болзох өдрийг он-сар-өдөр хэлбэрээр зааж болно.
@@ -48,10 +40,8 @@ export interface DateAppConfig {
 export const DEFAULT_CONFIG: DateAppConfig = {
   recipientName: "Хайрт минь",
   senderName: "Би",
-  // Жишээ дугаарыг өөрийн WhatsApp дугаараар солино.
-  whatsAppNumber: "+919876543210",
   specialDate: null,
-  audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+  audioUrl: "/audio/anhnii-hair.mp3",
   messages: {
     questionTitle: "Надтай болзоонд явах уу? ❤️",
     questionSubtitle: "Чамаас нэг юм асууя...",
@@ -74,6 +64,10 @@ export function getAppConfig(): DateAppConfig {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const previous = JSON.parse(saved);
+      delete previous.whatsAppNumber;
+      if (!previous.audioUrl || previous.audioUrl === 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3') {
+        delete previous.audioUrl;
+      }
       const config = { ...DEFAULT_CONFIG, ...previous };
       if (config.recipientName === 'Your Special Someone') config.recipientName = DEFAULT_CONFIG.recipientName;
       if (config.senderName === 'Me') config.senderName = DEFAULT_CONFIG.senderName;

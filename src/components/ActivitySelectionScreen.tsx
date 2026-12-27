@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, Film, TreePine, Utensils, ShoppingBag, Gift } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Film, TreePine, Utensils, MessageCircle, Gift } from 'lucide-react';
 import { DatePlan } from '../types';
 
 interface Props {
@@ -14,7 +14,7 @@ const ACTIVITIES = [
   { id: 'movie', label: 'Кино үзэх', icon: Film },
   { id: 'park', label: 'Цэцэрлэгт хүрээлэнгээр зугаалах', icon: TreePine },
   { id: 'restaurant', label: 'Ресторанд хооллох', icon: Utensils },
-  { id: 'shopping', label: 'Дэлгүүр хэсэх', icon: ShoppingBag },
+  { id: 'chat', label: 'Юм ярьж суух', icon: MessageCircle },
   { id: 'surprise', label: 'Намайг гайхшруулаарай', icon: Gift },
 ];
 

@@ -1,6 +1,5 @@
 /**
  * Төслийн бие даасан хуулбар үүсгэх хэрэгсэл
- * Бүтээсэн хүн · Nikhil Chauhan
  * 
  * Ажиллуулах команд node export.js
  */
@@ -47,6 +46,7 @@ try {
     'vite.config.ts',
     'index.html',
     'README.md',
+    'api',
     'src',
     'public'
   ];

@@ -9,6 +9,3 @@ export const GIFS = {
   kiss: '/gifs/kiss.gif',
   flowers: '/gifs/flowers.gif'
 };
-
-// Үндсэн утасны дугаарыг src/config/dateConfig.ts файлд тохируулна
-export const DEFAULT_PHONE_NUMBER = '+919876543210';

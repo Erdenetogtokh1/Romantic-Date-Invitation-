@@ -1,3 +1,5 @@
+import TimePicker from './TimePicker';
+import { isUpcoming } from '../meeting';
 import { mn } from 'date-fns/locale/mn';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -32,12 +34,9 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
   
   const selectedDate = plan.date ? new Date(plan.date) : null;
 
+  const ready = isUpcoming(plan.date, plan.time);
   const nextMonth = () => setCurrentMonth(addMonths(currentMonth, 1));
-  const prevMonth = () => {
-    if (!isPast(subMonths(currentMonth, 1)) || isToday(subMonths(currentMonth, 1))) {
-      setCurrentMonth(subMonths(currentMonth, 1));
-    }
-  };
+  const prevMonth = () => setCurrentMonth(subMonths(currentMonth, 1));
 
   const monthStart = startOfMonth(currentMonth);
   const monthEnd = endOfMonth(currentMonth);
@@ -56,7 +55,7 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="flex flex-col w-full min-h-full pb-20"
+      className="flex flex-col w-full min-h-full pb-4"
     >
       <button onClick={onBack} className="text-[10px] uppercase tracking-widest font-bold opacity-50 mb-6 flex items-center gap-1 self-start p-2 -ml-2 rounded-lg hover:bg-white/10 transition-colors">
         <ChevronLeft size={16} /> <span className="mt-0.5">БУЦАХ</span>
@@ -66,15 +65,15 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
         <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
           Хоёулаа хэзээ уулзах вэ?
         </h1>
-        <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">Болзох өдрөө сонгоорой 📅</p>
+        <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">Болзох өдөр, цагаа сонгоорой 📅</p>
       </div>
 
-      <div className="bg-black/40 backdrop-blur-md rounded-[32px] p-6 shadow-sm border border-white/10 mb-8 w-full max-w-sm mx-auto">
+      <div className="bg-black/40 backdrop-blur-md rounded-[32px] p-3 sm:p-5 shadow-sm border border-white/10 mb-8 w-full max-w-sm mx-auto">
         <div className="flex justify-between items-center mb-6">
           <button 
             onClick={prevMonth}
             className="p-2 rounded-full hover:bg-white/10 text-white/60 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
-            disabled={isPast(startOfMonth(subMonths(currentMonth, 1)))}
+            disabled={monthStart <= startOfMonth(new Date())}
           >
             <ChevronLeft size={24} />
           </button>
@@ -89,7 +88,7 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
           </button>
         </div>
 
-        <div className="grid grid-cols-7 gap-y-4 gap-x-2 text-center mb-2">
+        <div className="grid grid-cols-7 gap-y-3 gap-x-0.5 text-center mb-2">
           {['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'].map(day => (
             <div key={day} className="text-[10px] uppercase tracking-widest font-bold opacity-50">
               {day}
@@ -107,7 +106,7 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
                 disabled={isDisabled}
                 onClick={() => handleDateClick(day)}
                 className={`
-                  relative w-10 h-10 mx-auto flex items-center justify-center rounded-full text-sm font-bold transition-all
+                  relative w-full max-w-10 aspect-square mx-auto flex items-center justify-center rounded-full text-sm font-bold transition-all
                   ${!isCurrentMonth ? 'opacity-20' : ''}
                   ${isDisabled ? 'opacity-20 cursor-not-allowed' : 'hover:bg-white/10'}
                   ${isSelected ? 'bg-[var(--color-romantic-400)] text-white shadow-md shadow-[var(--color-romantic-500)]/30 hover:bg-[var(--color-romantic-400)]' : ''}
@@ -147,14 +146,19 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
             className="mt-auto flex flex-col items-center gap-4"
           >
             <p className="text-center text-lg font-bold">
-              Тохирлоо ❤️<br/>
               <span className="font-handwriting text-2xl text-[var(--color-romantic-300)] font-normal">
                 {format(selectedDate, 'M-р сарын d, EEEE', { locale: mn })}
               </span>
             </p>
+            <TimePicker
+              value={plan.time}
+              onChange={time => updatePlan({ time })}
+              invalid={Boolean(plan.time && !ready)}
+            />
             <button
-              onClick={onNext}
-              className="w-full bg-white/20 text-white font-bold py-4 rounded-full shadow-xl hover:bg-white/30 active:scale-95 transition-all text-lg"
+              disabled={!ready}
+              onClick={() => isUpcoming(plan.date, plan.time) && onNext()}
+              className="disabled:opacity-40 w-full bg-white/20 text-white font-bold py-4 rounded-full shadow-xl hover:bg-white/30 active:scale-95 transition-all text-lg"
             >
               Үргэлжлүүлэх
             </button>

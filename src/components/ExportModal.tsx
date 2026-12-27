@@ -24,7 +24,6 @@ export default function ExportModal({ isOpen, onClose, config }: Props) {
 
       // Төслийн үндсэн файлууд
       zip.file('README.md', `# Болзооны урилгын загвар ❤️
-*Бүтээсэн хүн · Nikhil Chauhan*
 
 Энэ бол таны тохиргоотой болзооны урилгын хуулбар юм.
 
@@ -36,7 +35,6 @@ export default function ExportModal({ isOpen, onClose, config }: Props) {
 ### Одоогийн тохиргоо
 - **Урих хүний нэр**: ${config.recipientName}
 - **Таны нэр**: ${config.senderName}
-- **WhatsApp дугаар**: ${config.whatsAppNumber}
 - **Болзох өдөр**: ${config.specialDate || 'Урилга дээр сонгоно'}
 
 Бүх тохиргоог дараах файлаас харна уу \`src/config/dateConfig.ts\`.
@@ -151,12 +149,10 @@ export default defineConfig({
       // Хэрэглэгчийн сонгосон тохиргоо
       const customConfigContent = `/**
  * БОЛЗООНЫ УРИЛГЫН ТОХИРГОО
- * Бүтээсэн хүн · Nikhil Chauhan
  */
 export interface DateAppConfig {
   recipientName: string;
   senderName: string;
-  whatsAppNumber: string;
   specialDate: string | null;
   audioUrl: string;
   messages: {
@@ -259,7 +255,7 @@ export function resetAppConfig(): DateAppConfig {
         </div>
 
         <p className="text-sm text-white/70 mb-6 leading-relaxed">
-          Нэр, болзох өдөр, WhatsApp дугаарын одоогийн тохиргоотой хуулбарыг татаж аваарай.
+          Нэр, болзох өдрийн одоогийн тохиргоотой хуулбарыг татаж аваарай.
         </p>
 
         {/* Одоогийн тохиргооны тойм */}
@@ -269,16 +265,8 @@ export function resetAppConfig(): DateAppConfig {
             <span className="font-semibold text-[var(--color-romantic-300)]">{config.recipientName}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-white/60">WhatsApp дугаар:</span>
-            <span className="font-mono">{config.whatsAppNumber}</span>
-          </div>
-          <div className="flex justify-between">
             <span className="text-white/60">Болзох өдөр:</span>
             <span>{config.specialDate ? config.specialDate.split('T')[0] : 'Урилга дээр сонгоно'}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-white/60">Бүтээгч:</span>
-            <span className="font-semibold">Nikhil Chauhan</span>
           </div>
         </div>
 

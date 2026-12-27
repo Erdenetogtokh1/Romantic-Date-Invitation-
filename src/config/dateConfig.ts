@@ -38,8 +38,8 @@ export interface DateAppConfig {
 }
 
 export const DEFAULT_CONFIG: DateAppConfig = {
-  recipientName: "Хайрт минь",
-  senderName: "Би",
+  recipientName: "Сувдаа",
+  senderName: "Эрдээ",
   specialDate: null,
   audioUrl: "/audio/anhnii-hair.mp3",
   messages: {
@@ -47,7 +47,7 @@ export const DEFAULT_CONFIG: DateAppConfig = {
     questionSubtitle: "Чамаас нэг юм асууя...",
     celebrationTitle: "Ямар гоё вэ! 🥹❤️",
     celebrationSubtitle: "Чамайг зөвшөөрөөсэй гэж битүүхэн хүсэж байлаа.",
-    quoteTitle: "Нээрээ шүү,\nхайрт минь! ❤️",
+    quoteTitle: "Нээрээ шүү,\nСувдаа! ❤️",
     quoteSubtitle: "Бас нэг зүйл...",
     confirmedTitle: "Болзохоор тохирлоо! ❤️",
     confirmedSubtitle: "Уулзах өдрөө тэсэн ядан хүлээж байна. 🥹"
@@ -69,8 +69,8 @@ export function getAppConfig(): DateAppConfig {
         delete previous.audioUrl;
       }
       const config = { ...DEFAULT_CONFIG, ...previous };
-      if (config.recipientName === 'Your Special Someone') config.recipientName = DEFAULT_CONFIG.recipientName;
-      if (config.senderName === 'Me') config.senderName = DEFAULT_CONFIG.senderName;
+      if (['Your Special Someone', 'Хайрт минь'].includes(config.recipientName)) config.recipientName = DEFAULT_CONFIG.recipientName;
+      if (['Me', 'Би'].includes(config.senderName)) config.senderName = DEFAULT_CONFIG.senderName;
       const oldMessages = {
         "questionTitle": "Will you meet me? ❤️",
         "questionSubtitle": "A tiny question for you...",
@@ -84,6 +84,9 @@ export function getAppConfig(): DateAppConfig {
       config.messages = { ...DEFAULT_CONFIG.messages, ...previous.messages };
       for (const key of Object.keys(oldMessages) as (keyof typeof oldMessages)[]) {
         if (config.messages[key] === oldMessages[key]) config.messages[key] = DEFAULT_CONFIG.messages[key];
+      }
+      if (config.messages.quoteTitle === 'Нээрээ шүү,\nхайрт минь! ❤️') {
+        config.messages.quoteTitle = DEFAULT_CONFIG.messages.quoteTitle;
       }
       return config;
     }

@@ -1,13 +1,18 @@
 // Хүлээн авах хаягийг зөвхөн серверээс уншина.
-export default async function invitation(req, res, address = process.env.INVITATION_EMAIL) {
-  function finish(status) {
+export default function invitation(req, res) {
+  return handleInvitation(req, res, process.env.INVITATION_EMAIL);
+}
+
+export async function handleInvitation(req, res, recipient) {
+  const address = recipient?.trim();
+  function finish(status, error) {
     res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ success: status === 200 }));
+    res.end(JSON.stringify({ success: status === 200, error }));
   }
 
   if (req.method !== 'POST') return finish(405);
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
-  if (!address) return finish(503);
+  if (!address || !/^[^@\s/]+@[^@\s/]+\.[^@\s/]+$/.test(address)) return finish(503, 'configuration');
 
   let data;
   try {
@@ -37,17 +42,35 @@ export default async function invitation(req, res, address = process.env.INVITAT
     'Хамт хийх зүйлс — ' + data.activities,
   ].join('\n');
 
+  let origin;
   try {
-    const origin = new URL(req.headers.origin || req.headers.referer).origin;
+    origin = new URL(req.headers.origin || req.headers.referer).origin;
+  } catch {
+    return finish(400, 'origin');
+  }
+
+  try {
     const response = await fetch('https://formsubmit.co/ajax/' + address, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Referer: origin + '/' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Origin: origin,
+        Referer: origin + '/',
+      },
       body: JSON.stringify({ _subject: 'Болзооны урилгад хариу ирлээ ❤️', message }),
       signal: AbortSignal.timeout(12000),
     });
-    const result = await response.json();
-    return finish(response.ok && (result.success === true || result.success === 'true') ? 200 : 502);
-  } catch {
-    return finish(502);
+    // Үйлчилгээний хариунд хувийн мэдээлэл байж болох тул зөвхөн алдааны төрлийг буцаана.
+    if (!response.ok) return finish(502, 'upstream_' + response.status);
+    const result = await response.json().catch(() => null);
+    if (!result) return finish(502, 'invalid_response');
+    if (result.success === true || result.success === 'true') return finish(200);
+    if (/activation/i.test(result.message)) return finish(502, 'activation');
+    if (/captcha/i.test(result.message)) return finish(502, 'captcha');
+    return finish(502, 'rejected');
+  } catch (error) {
+    if (error.name === 'TimeoutError') return finish(504, 'timeout');
+    return finish(502, 'connection');
   }
 }

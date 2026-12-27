@@ -32,11 +32,7 @@ export default function AskingScreen({ config, onYes }: Props) {
     if (containerRef.current) {
       const containerRect = containerRef.current.getBoundingClientRect();
       const btnWidth = 100;
-      const btnHeight = 50;
-      
-      const maxX = containerRect.width - btnWidth;
-      const maxY = containerRect.height - btnHeight - 100;
-      
+
       const randomX = (Math.random() - 0.5) * (containerRect.width - btnWidth) * 0.8;
       const randomY = (Math.random() > 0.5 ? 1 : -1) * (Math.random() * (containerRect.height * 0.3) + 30); 
       

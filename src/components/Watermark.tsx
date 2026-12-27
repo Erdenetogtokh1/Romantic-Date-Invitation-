@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * Watermark Component
  * Persistent, subtle copyright attribution: "Created by Nikhil Chauhan"

@@ -22,24 +22,24 @@ export default function ExportModal({ isOpen, onClose, config }: Props) {
       setIsExporting(true);
       const zip = new JSZip();
 
-      // Project Root Files
-      zip.file('README.md', `# Romantic Date Invitation Template ❤️
-*Created by Nikhil Chauhan*
+      // Төслийн үндсэн файлууд
+      zip.file('README.md', `# Болзооны урилгын загвар ❤️
+*Бүтээсэн хүн · Nikhil Chauhan*
 
-This is a customized standalone copy of the romantic date invitation template.
+Энэ бол таны тохиргоотой болзооны урилгын хуулбар юм.
 
-### Quick Start
-1. Install dependencies: \`npm install\`
-2. Start dev server: \`npm run dev\`
-3. Build for production: \`npm run build\`
+### Ажиллуулах заавар
+1. Шаардлагатай сангуудыг суулгах \`npm install\`
+2. Хөгжүүлэлтийн серверийг эхлүүлэх \`npm run dev\`
+3. Нийтлэхэд бэлтгэх \`npm run build\`
 
-### Current Configured Settings
-- **Her Name**: ${config.recipientName}
-- **Your Name**: ${config.senderName}
-- **WhatsApp Number**: ${config.whatsAppNumber}
-- **Special Date**: ${config.specialDate || 'Dynamic / In-App Selection'}
+### Одоогийн тохиргоо
+- **Урих хүний нэр**: ${config.recipientName}
+- **Таны нэр**: ${config.senderName}
+- **WhatsApp дугаар**: ${config.whatsAppNumber}
+- **Болзох өдөр**: ${config.specialDate || 'Урилга дээр сонгоно'}
 
-See the complete configuration in \`src/config/dateConfig.ts\`.
+Бүх тохиргоог дараах файлаас харна уу \`src/config/dateConfig.ts\`.
 `);
 
       zip.file('package.json', JSON.stringify({
@@ -106,17 +106,17 @@ export default defineConfig({
 `);
 
       zip.file('index.html', `<!doctype html>
-<html lang="en">
+<html lang="mn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <title>A Special Invitation for ${config.recipientName} ❤️</title>
+    <title>Болзооны урилга · ${config.recipientName} ❤️</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <meta name="description" content="A special romantic date invitation." />
-    <meta property="og:title" content="A Special Invitation ❤️" />
-    <meta property="og:description" content="A special romantic date invitation." />
+    <meta name="description" content="Хоёулаа болзоонд явах уу?" />
+    <meta property="og:title" content="Болзооны урилга ❤️" />
+    <meta property="og:description" content="Хоёулаа болзоонд явах уу?" />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#fff0f3" />
   </head>
@@ -148,10 +148,10 @@ export default defineConfig({
 </html>
 `);
 
-      // Config with user's customized settings baked in
+      // Хэрэглэгчийн сонгосон тохиргоо
       const customConfigContent = `/**
- * ROMANTIC DATE INVITATION CONFIGURATION
- * Created by Nikhil Chauhan
+ * БОЛЗООНЫ УРИЛГЫН ТОХИРГОО
+ * Бүтээсэн хүн · Nikhil Chauhan
  */
 export interface DateAppConfig {
   recipientName: string;
@@ -199,7 +199,7 @@ export function resetAppConfig(): DateAppConfig {
 `;
       zip.file('src/config/dateConfig.ts', customConfigContent);
 
-      // Fetch and bundle all GIF assets
+      // Хөдөлгөөнт зургуудыг татаж багцлах
       const gifFolder = zip.folder('public/gifs');
       if (gifFolder) {
         for (const [key, path] of Object.entries(GIFS)) {
@@ -211,17 +211,17 @@ export function resetAppConfig(): DateAppConfig {
               gifFolder.file(filename, blob);
             }
           } catch (e) {
-            console.warn(`Could not fetch asset ${path}`, e);
+            console.warn(`Файлыг татаж чадсангүй ${path}`, e);
           }
         }
       }
 
-      // Generate Zip Blob and trigger download
+      // ZIP файл үүсгээд татаж эхлэх
       const content = await zip.generateAsync({ type: 'blob' });
       const downloadUrl = URL.createObjectURL(content);
       const link = document.createElement('a');
       link.href = downloadUrl;
-      link.download = `love-project-${config.recipientName.toLowerCase().replace(/[^a-z0-9]/g, '-') || 'custom'}.zip`;
+      link.download = `болзоо-${config.recipientName.toLowerCase().replace(/[^a-z0-9а-яёөү]/g, '-') || 'урилга'}.zip`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -230,8 +230,8 @@ export function resetAppConfig(): DateAppConfig {
       setExportComplete(true);
       setTimeout(() => setExportComplete(false), 3000);
     } catch (err) {
-      console.error("Export error:", err);
-      alert("Failed to create zip export. Please use CLI export: npm run export");
+      console.error("Файл үүсгэхэд алдаа гарлаа", err);
+      alert("ZIP файл үүсгэж чадсангүй. Командын мөрөнд npm run export гэж бичиж ажиллуулна уу.");
     } finally {
       setIsExporting(false);
     }
@@ -248,7 +248,7 @@ export function resetAppConfig(): DateAppConfig {
         <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
           <div className="flex items-center gap-2.5 text-[var(--color-romantic-300)]">
             <FileArchive size={24} />
-            <h2 className="text-xl font-bold font-sans">Export Project</h2>
+            <h2 className="text-xl font-bold font-sans">Төслийг татах</h2>
           </div>
           <button
             onClick={onClose}
@@ -259,25 +259,25 @@ export function resetAppConfig(): DateAppConfig {
         </div>
 
         <p className="text-sm text-white/70 mb-6 leading-relaxed">
-          Download a standalone copy of this project bundled with your current customized names, special date, and WhatsApp configuration.
+          Нэр, болзох өдөр, WhatsApp дугаарын одоогийн тохиргоотой хуулбарыг татаж аваарай.
         </p>
 
-        {/* Current summary */}
+        {/* Одоогийн тохиргооны тойм */}
         <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 mb-6 text-sm">
           <div className="flex justify-between">
-            <span className="text-white/60">Recipient:</span>
+            <span className="text-white/60">Урих хүн:</span>
             <span className="font-semibold text-[var(--color-romantic-300)]">{config.recipientName}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-white/60">WhatsApp Number:</span>
+            <span className="text-white/60">WhatsApp дугаар:</span>
             <span className="font-mono">{config.whatsAppNumber}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-white/60">Special Date:</span>
-            <span>{config.specialDate ? config.specialDate.split('T')[0] : 'In-App Selected'}</span>
+            <span className="text-white/60">Болзох өдөр:</span>
+            <span>{config.specialDate ? config.specialDate.split('T')[0] : 'Урилга дээр сонгоно'}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-white/60">Creator Attribution:</span>
+            <span className="text-white/60">Бүтээгч:</span>
             <span className="font-semibold">Nikhil Chauhan</span>
           </div>
         </div>
@@ -285,15 +285,15 @@ export function resetAppConfig(): DateAppConfig {
         <div className="space-y-3 mb-6">
           <div className="flex items-center gap-2 text-xs text-white/60">
             <Sparkles size={14} className="text-[var(--color-romantic-300)]" />
-            <span>Includes HTML, CSS, React components, reaction GIFs, and configs.</span>
+            <span>HTML, тохиргооны файл болон хөдөлгөөнт зургууд багтана.</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-white/60">
             <Terminal size={14} className="text-white/40" />
-            <span>Terminal users can also run <code className="text-white/80 bg-white/10 px-1 py-0.5 rounded">npm run export</code></span>
+            <span>Командын мөрөөс ажиллуулах бол <code className="text-white/80 bg-white/10 px-1 py-0.5 rounded">npm run export</code></span>
           </div>
         </div>
 
-        {/* Export Button */}
+        {/* Татах товч */}
         <button
           disabled={isExporting}
           onClick={handleDownloadZip}
@@ -301,15 +301,15 @@ export function resetAppConfig(): DateAppConfig {
         >
           {isExporting ? (
             <>
-              <Loader2 size={20} className="animate-spin" /> Packaging ZIP...
+              <Loader2 size={20} className="animate-spin" /> ZIP файл бэлдэж байна...
             </>
           ) : exportComplete ? (
             <>
-              <Check size={20} /> Download Started! ❤️
+              <Check size={20} /> Татаж эхэллээ! ❤️
             </>
           ) : (
             <>
-              <Download size={20} /> Download Project ZIP
+              <Download size={20} /> ZIP файл татах
             </>
           )}
         </button>

@@ -1,3 +1,4 @@
+import { mn } from 'date-fns/locale/mn';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
@@ -58,14 +59,14 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
       className="flex flex-col w-full min-h-full pb-20"
     >
       <button onClick={onBack} className="text-[10px] uppercase tracking-widest font-bold opacity-50 mb-6 flex items-center gap-1 self-start p-2 -ml-2 rounded-lg hover:bg-white/10 transition-colors">
-        <ChevronLeft size={16} /> <span className="mt-0.5">BACK</span>
+        <ChevronLeft size={16} /> <span className="mt-0.5">БУЦАХ</span>
       </button>
 
       <div className="text-center space-y-2 mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
-          So… when should we meet?
+          Хоёулаа хэзээ уулзах вэ?
         </h1>
-        <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">pick a day for us 📅</p>
+        <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">Болзох өдрөө сонгоорой 📅</p>
       </div>
 
       <div className="bg-black/40 backdrop-blur-md rounded-[32px] p-6 shadow-sm border border-white/10 mb-8 w-full max-w-sm mx-auto">
@@ -78,7 +79,7 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
             <ChevronLeft size={24} />
           </button>
           <h2 className="text-[14px] uppercase tracking-widest font-bold opacity-80">
-            {format(currentMonth, 'MMMM yyyy')}
+            {format(currentMonth, 'yyyy оны M-р сар')}
           </h2>
           <button 
             onClick={nextMonth}
@@ -89,7 +90,7 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
         </div>
 
         <div className="grid grid-cols-7 gap-y-4 gap-x-2 text-center mb-2">
-          {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(day => (
+          {['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'].map(day => (
             <div key={day} className="text-[10px] uppercase tracking-widest font-bold opacity-50">
               {day}
             </div>
@@ -146,16 +147,16 @@ export default function DateSelectionScreen({ plan, updatePlan, onNext, onBack }
             className="mt-auto flex flex-col items-center gap-4"
           >
             <p className="text-center text-lg font-bold">
-              Perfect ❤️<br/>
+              Тохирлоо ❤️<br/>
               <span className="font-handwriting text-2xl text-[var(--color-romantic-300)] font-normal">
-                {format(selectedDate, 'EEEE, MMMM do')}
+                {format(selectedDate, 'M-р сарын d, EEEE', { locale: mn })}
               </span>
             </p>
             <button
               onClick={onNext}
               className="w-full bg-white/20 text-white font-bold py-4 rounded-full shadow-xl hover:bg-white/30 active:scale-95 transition-all text-lg"
             >
-              Continue
+              Үргэлжлүүлэх
             </button>
           </motion.div>
         )}

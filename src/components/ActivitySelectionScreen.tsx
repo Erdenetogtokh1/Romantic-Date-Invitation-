@@ -11,22 +11,22 @@ interface Props {
 }
 
 const ACTIVITIES = [
-  { id: 'movie', label: 'Movie', icon: Film },
-  { id: 'park', label: 'Park', icon: TreePine },
-  { id: 'restaurant', label: 'Restaurant', icon: Utensils },
-  { id: 'shopping', label: 'Shopping', icon: ShoppingBag },
-  { id: 'surprise', label: 'Surprise Me', icon: Gift },
+  { id: 'movie', label: 'Кино үзэх', icon: Film },
+  { id: 'park', label: 'Цэцэрлэгт хүрээлэнгээр зугаалах', icon: TreePine },
+  { id: 'restaurant', label: 'Ресторанд хооллох', icon: Utensils },
+  { id: 'shopping', label: 'Дэлгүүр хэсэх', icon: ShoppingBag },
+  { id: 'surprise', label: 'Намайг гайхшруулаарай', icon: Gift },
 ];
 
 export default function ActivitySelectionScreen({ plan, updatePlan, onNext, onBack }: Props) {
   const toggleActivity = (label: string) => {
-    if (label === 'Surprise Me') {
-      updatePlan({ activities: ['Surprise Me'] });
+    if (label === 'Намайг гайхшруулаарай') {
+      updatePlan({ activities: ['Намайг гайхшруулаарай'] });
       return;
     }
     
     let newActivities = [...plan.activities];
-    if (newActivities.includes('Surprise Me')) {
+    if (newActivities.includes('Намайг гайхшруулаарай')) {
       newActivities = [];
     }
 
@@ -48,12 +48,12 @@ export default function ActivitySelectionScreen({ plan, updatePlan, onNext, onBa
       className="flex flex-col w-full min-h-full pb-24"
     >
       <button onClick={onBack} className="text-[10px] uppercase tracking-widest font-bold opacity-50 mb-6 flex items-center gap-1 self-start p-2 -ml-2 rounded-lg hover:bg-white/10 transition-colors">
-        <ChevronLeft size={16} /> <span className="mt-0.5">BACK</span>
+        <ChevronLeft size={16} /> <span className="mt-0.5">БУЦАХ</span>
       </button>
 
       <div className="text-center space-y-2 mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
-          What would you like to do?
+          Хоёулаа юу хийх вэ?
         </h1>
       </div>
 
@@ -110,7 +110,7 @@ export default function ActivitySelectionScreen({ plan, updatePlan, onNext, onBa
               onClick={onNext}
               className="w-full bg-white/20 text-white font-bold py-4 rounded-full shadow-xl hover:bg-white/30 active:scale-95 transition-all text-lg flex items-center justify-center gap-2"
             >
-              Next <ChevronRight size={20} />
+              Цааш <ChevronRight size={20} />
             </button>
           </motion.div>
         )}

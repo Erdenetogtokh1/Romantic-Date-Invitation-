@@ -19,7 +19,7 @@ export default function SmileScreen({ config, onNext, onBack }: Props) {
       className="flex flex-col items-center justify-center min-h-[80dvh] w-full text-center px-4"
     >
       <button onClick={onBack} className="absolute top-8 left-4 sm:left-6 text-[10px] uppercase tracking-widest font-bold opacity-50 flex items-center gap-1 p-2 rounded-lg hover:bg-white/10 transition-colors">
-        <ChevronLeft size={16} /> <span className="mt-0.5">BACK</span>
+        <ChevronLeft size={16} /> <span className="mt-0.5">БУЦАХ</span>
       </button>
 
       <motion.div 
@@ -44,7 +44,7 @@ export default function SmileScreen({ config, onNext, onBack }: Props) {
       >
         <img 
           src={GIFS.love} 
-          alt="Cute couple" 
+          alt="Өхөөрдөм хос"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain"
         />
@@ -57,10 +57,10 @@ export default function SmileScreen({ config, onNext, onBack }: Props) {
         className="space-y-6 text-base font-medium max-w-sm mx-auto leading-relaxed"
       >
         <p>
-          Honestly, I don't care much about where we go.
+          Үнэнийг хэлэхэд хаашаа явах нь надад тийм ч чухал биш.
         </p>
         <p>
-          I just want to spend some time with you. ❤️
+          Зүгээр л чамтай хамт байхыг хүсэж байна. ❤️
         </p>
       </motion.div>
 
@@ -71,7 +71,7 @@ export default function SmileScreen({ config, onNext, onBack }: Props) {
         onClick={onNext}
         className="mt-12 w-full max-w-xs bg-white/20 text-white font-bold py-4 rounded-full shadow-xl hover:bg-white/30 active:scale-95 transition-all text-lg flex items-center justify-center gap-2 mx-auto"
       >
-        View Our Plan ❤️ <ChevronRight size={20} />
+        Төлөвлөгөөгөө харъя ❤️ <ChevronRight size={20} />
       </motion.button>
     </motion.div>
   );

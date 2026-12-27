@@ -10,7 +10,7 @@ export type AppStep =
   | 'confirmed';
 
 export interface DatePlan {
-  date: string | null; // ISO string to easily serialize in localStorage
+  date: string | null; // Хөтөчид хадгалахад тохиромжтой ISO огноо
   activities: string[];
   preferences: string[];
   customPreference: string;

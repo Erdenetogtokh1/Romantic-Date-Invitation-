@@ -1,8 +1,8 @@
 /**
- * Standalone Project Exporter for love-project-public
- * Created by Nikhil Chauhan
+ * Төслийн бие даасан хуулбар үүсгэх хэрэгсэл
+ * Бүтээсэн хүн · Nikhil Chauhan
  * 
- * Usage: node export.js
+ * Ажиллуулах команд node export.js
  */
 
 import fs from 'fs';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-console.log('❤️  Packaging Love Project Standalone Release...');
+console.log('❤️  Болзооны урилгын хуулбарыг бэлдэж байна...');
 
 const EXPORT_DIR = path.join(__dirname, 'export-dist');
 const IGNORE_PATTERNS = ['node_modules', 'dist', '.git', 'export-dist', '.DS_Store'];
@@ -59,9 +59,9 @@ try {
     }
   });
 
-  console.log('✅ Export successfully created at: ./export-dist/');
-  console.log('📦 You can zip or distribute the "export-dist" folder directly!');
+  console.log('✅ Хуулбарыг үүсгэлээ ./export-dist/');
+  console.log('📦 «export-dist» хавтсыг шахаж эсвэл шууд хуваалцаж болно!');
 } catch (err) {
-  console.error('❌ Export failed:', err);
+  console.error('❌ Хуулбар үүсгэж чадсангүй', err);
   process.exit(1);
 }

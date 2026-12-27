@@ -1,3 +1,4 @@
+import { mn } from 'date-fns/locale/mn';
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Settings, X, Save, RotateCcw, Heart, Calendar, Phone, User } from 'lucide-react';
@@ -36,7 +37,7 @@ export default function SettingsModal({
   };
 
   const handleReset = () => {
-    if (confirm("Reset all settings back to default template values?")) {
+    if (confirm("Бүх тохиргоог анхны утгаар нь сэргээх үү?")) {
       const reset = resetAppConfig();
       setFormData(reset);
       onConfigChange(reset);
@@ -54,7 +55,7 @@ export default function SettingsModal({
         <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
           <div className="flex items-center gap-2.5 text-[var(--color-romantic-300)]">
             <Settings size={24} />
-            <h2 className="text-xl font-bold font-sans">Template Settings</h2>
+            <h2 className="text-xl font-bold font-sans">Урилгын тохиргоо</h2>
           </div>
           <button
             onClick={onClose}
@@ -65,62 +66,62 @@ export default function SettingsModal({
         </div>
 
         <p className="text-sm text-white/70 mb-6 leading-relaxed">
-          Customize this romantic experience for your special someone. Changes are applied instantly!
+          Хайртдаа зориулж урилгаа өөрчлөөрэй. Хадгалмагц өөрчлөлтүүд харагдана.
         </p>
 
         <form onSubmit={handleSave} className="space-y-5">
-          {/* Girlfriend's Name */}
+          {/* Урих хүний нэр */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-              <Heart size={14} className="text-[var(--color-romantic-400)]" /> Her Name / Special Someone
+              <Heart size={14} className="text-[var(--color-romantic-400)]" /> Урих хүний нэр
             </label>
             <input
               type="text"
               required
               value={formData.recipientName}
               onChange={(e) => setFormData({ ...formData, recipientName: e.target.value })}
-              placeholder="e.g. Sofia, Emma, My Love"
+              placeholder="Жишээ нь Саруул, Хайрт минь"
               className="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-3 text-white text-base font-medium outline-none focus:border-[var(--color-romantic-400)] transition-colors"
             />
           </div>
 
-          {/* Sender Name */}
+          {/* Илгээгчийн нэр */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-              <User size={14} className="text-[var(--color-romantic-400)]" /> Your Name
+              <User size={14} className="text-[var(--color-romantic-400)]" /> Таны нэр
             </label>
             <input
               type="text"
               required
               value={formData.senderName}
               onChange={(e) => setFormData({ ...formData, senderName: e.target.value })}
-              placeholder="e.g. Nikhil, Alex, Me"
+              placeholder="Жишээ нь Тэмүүлэн, Би"
               className="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-3 text-white text-base font-medium outline-none focus:border-[var(--color-romantic-400)] transition-colors"
             />
           </div>
 
-          {/* WhatsApp Number */}
+          {/* WhatsApp дугаар */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-              <Phone size={14} className="text-[var(--color-romantic-400)]" /> WhatsApp Number (with Country Code)
+              <Phone size={14} className="text-[var(--color-romantic-400)]" /> WhatsApp дугаар (улсын кодтой)
             </label>
             <input
               type="text"
               required
               value={formData.whatsAppNumber}
               onChange={(e) => setFormData({ ...formData, whatsAppNumber: e.target.value })}
-              placeholder="+919876543210 or +15551234567"
+              placeholder="Жишээ нь +976 9911 2233"
               className="w-full bg-black/40 border border-white/20 rounded-xl px-4 py-3 text-white text-base font-mono outline-none focus:border-[var(--color-romantic-400)] transition-colors"
             />
             <span className="text-[11px] text-white/50 block">
-              Default is fake number <code className="text-white/80">+91 98765 43210</code>. Replace with your actual WhatsApp phone number.
+              Жишээ дугаар <code className="text-white/80">+91 98765 43210</code>. Үүнийг өөрийн WhatsApp дугаараар солиорой.
             </span>
           </div>
 
-          {/* Special Date selection shortcut */}
+          {/* Болзох өдрийг сонгох товч */}
           <div className="space-y-1.5 pt-2">
             <label className="text-xs font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-              <Calendar size={14} className="text-[var(--color-romantic-400)]" /> Special Date
+              <Calendar size={14} className="text-[var(--color-romantic-400)]" /> Болзох өдөр
             </label>
             <div className="flex items-center gap-3">
               <button
@@ -133,28 +134,28 @@ export default function SettingsModal({
               >
                 <span>
                   {formData.specialDate 
-                    ? format(new Date(formData.specialDate), 'EEEE, MMMM do, yyyy') 
-                    : "No specific date chosen yet"}
+                    ? format(new Date(formData.specialDate), 'yyyy оны M-р сарын d, EEEE', { locale: mn })
+                    : "Өдөр сонгоогүй байна"}
                 </span>
-                <span className="text-xs text-[var(--color-romantic-300)] underline">Change</span>
+                <span className="text-xs text-[var(--color-romantic-300)] underline">Солих</span>
               </button>
             </div>
           </div>
 
-          {/* Action buttons */}
+          {/* Үйлдлийн товчлуурууд */}
           <div className="pt-4 flex flex-col sm:flex-row gap-3 border-t border-white/10">
             <button
               type="button"
               onClick={handleReset}
               className="py-3.5 px-4 rounded-full border border-white/15 hover:bg-white/5 font-semibold text-xs transition-colors text-white/70 flex items-center justify-center gap-1.5"
             >
-              <RotateCcw size={14} /> Reset Defaults
+              <RotateCcw size={14} /> Сэргээх
             </button>
             <button
               type="submit"
               className="flex-1 py-3.5 px-6 rounded-full bg-[var(--color-romantic-400)] hover:bg-[var(--color-romantic-500)] font-bold text-sm text-white shadow-lg shadow-[var(--color-romantic-500)]/30 transition-all flex items-center justify-center gap-2 active:scale-95"
             >
-              <Save size={16} /> {savedSuccess ? "Saved Successfully! ❤️" : "Save Changes"}
+              <Save size={16} /> {savedSuccess ? "Хадгаллаа! ❤️" : "Хадгалах"}
             </button>
           </div>
         </form>

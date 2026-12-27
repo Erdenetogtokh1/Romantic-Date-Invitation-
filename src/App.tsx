@@ -17,6 +17,25 @@ import DateModal from './components/DateModal';
 import SettingsModal from './components/SettingsModal';
 import ExportModal from './components/ExportModal';
 
+// Өмнөх хувилбарт хадгалсан сонголтууд
+const previousLabels: Record<string, string> = {
+  "Movie": "Кино үзэх",
+  "Park": "Цэцэрлэгт хүрээлэнгээр зугаалах",
+  "Restaurant": "Ресторанд хооллох",
+  "Shopping": "Дэлгүүр хэсэх",
+  "Surprise Me": "Намайг гайхшруулаарай",
+  "🍿 Movie + Food": "🍿 Кино үзээд хооллох",
+  "🌳 Long Walk": "🌳 Удаан алхах",
+  "🍕 Dinner Date": "🍕 Хамт оройн хоол идэх",
+  "🛍️ Shopping": "🛍️ Дэлгүүр хэсэх",
+  "☕ Café + Talking": "☕ Кофе ууж ярилцах",
+  "🎮 Games + Fun": "🎮 Хамт тоглож хөгжилдөх",
+  "📸 Photos Together": "📸 Хамтдаа зураг авахуулах",
+  "🌆 Evening Out": "🌆 Орой гадуур зугаалах",
+  "🥰 Just Spend Time Together": "🥰 Зүгээр л хамт байх",
+  "✨ Something Completely Random": "✨ Санаанд орсон зүйлээ хийх"
+};
+
 function ImagePreloader() {
   useEffect(() => {
     Object.values(GIFS).forEach((src) => {
@@ -36,7 +55,7 @@ export default function App() {
   }));
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Modals state
+  // Цонхнуудын төлөв
   const [isDateModalOpen, setIsDateModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
@@ -53,7 +72,13 @@ export default function App() {
       } else {
         setStep(savedStep);
       }
-      setPlan(JSON.parse(savedPlan));
+      const restored: DatePlan = JSON.parse(savedPlan);
+      const translate = (value: string) => previousLabels[value] ?? value;
+      setPlan({
+        ...restored,
+        activities: restored.activities.map(translate),
+        preferences: restored.preferences.map(translate),
+      });
     } else if (initialConfig.specialDate) {
       setPlan(prev => ({ ...prev, date: initialConfig.specialDate }));
     }
@@ -104,7 +129,7 @@ export default function App() {
     <div className="min-h-[100dvh] w-full text-white font-sans overflow-x-hidden selection:bg-romantic-300/30 relative">
       <ImagePreloader />
       
-      {/* Animated Glowing Orbs Background */}
+      {/* Ар талд хөдөлж буй гэрэлт бөмбөлгүүд */}
       <div className="circle1"></div>
       <div className="circle2"></div>
       <div className="circle3"></div>
@@ -114,45 +139,45 @@ export default function App() {
       <div className="circle7"></div>
       <div className="circle8"></div>
       
-      {/* Top Left Floating Utility Bar */}
+      {/* Зүүн дээд булангийн хэрэгслүүд */}
       <div className="fixed top-4 left-4 z-40 flex items-center gap-2">
         <button
           onClick={() => setIsSettingsOpen(true)}
-          title="Customize Names, WhatsApp & Settings"
+          title="Нэр болон WhatsApp дугаараа тохируулах"
           className="h-10 px-3.5 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:scale-105 transition-all shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5"
         >
           <Settings size={15} className="text-[var(--color-romantic-300)]" />
-          <span className="hidden sm:inline">Customize</span>
+          <span className="hidden sm:inline">Тохиргоо</span>
         </button>
 
         <button
           onClick={() => setIsDateModalOpen(true)}
-          title="Choose or Change Special Date"
+          title="Болзох өдрөө сонгох эсвэл өөрчлөх"
           className="h-10 px-3.5 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:scale-105 transition-all shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5"
         >
           <CalendarHeart size={15} className="text-[var(--color-romantic-300)]" />
           <span className="hidden sm:inline">
-            {plan.date ? 'Edit Date' : 'Set Date'}
+            {plan.date ? 'Өдөр солих' : 'Өдөр сонгох'}
           </span>
         </button>
 
         <button
           onClick={() => setIsExportOpen(true)}
-          title="Export Standalone Project"
+          title="Төслийг татаж авах"
           className="h-10 px-3.5 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:scale-105 transition-all shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5"
         >
           <Download size={15} className="text-[var(--color-romantic-300)]" />
-          <span className="hidden sm:inline">Export</span>
+          <span className="hidden sm:inline">Татах</span>
         </button>
       </div>
 
-      {/* Audio Player (Top Right) */}
+      {/* Баруун дээд булангийн хөгжим тоглуулагч */}
       <AudioPlayer audioUrl={config.audioUrl} />
 
-      {/* Persistent subtle watermark */}
+      {/* Бүтээгчийн нэр */}
       <Watermark />
 
-      {/* Modals */}
+      {/* Цонхнууд */}
       <DateModal
         isOpen={isDateModalOpen}
         onClose={() => setIsDateModalOpen(false)}
@@ -174,7 +199,7 @@ export default function App() {
         config={config}
       />
 
-      {/* Main Glassmorphism Experience Card */}
+      {/* Үндсэн тунгалаг самбар */}
       <main className="max-w-md mx-auto min-h-[100dvh] flex flex-col relative px-4 py-16 sm:px-6 z-20 justify-center">
         <div className="glass-wrapper w-full relative min-h-[80vh]">
           <AnimatePresence mode="wait">
@@ -246,7 +271,7 @@ export default function App() {
                 className="flex-1 flex flex-col items-center justify-center text-center space-y-6"
               >
                 <h1 className="text-4xl font-bold font-handwriting text-[var(--color-romantic-400)]">
-                  It's a date, {config.recipientName}. ❤️
+                  {config.recipientName}, болзохоор тохирлоо! ❤️
                 </h1>
                 <p className="text-[14px] font-bold uppercase tracking-[0.1em] opacity-60 mt-4">
                   {config.messages.confirmedSubtitle}
@@ -255,7 +280,7 @@ export default function App() {
                   onClick={reset}
                   className="mt-12 text-[10px] uppercase tracking-widest font-bold opacity-40 hover:opacity-100 transition-opacity"
                 >
-                  Start Over
+                  Эхнээс нь эхлэх
                 </button>
               </motion.div>
             )}

@@ -13,7 +13,7 @@ export default function AudioPlayer({
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    // Attempt auto-play if permitted by browser policies
+    // Хөтөч зөвшөөрвөл хөгжмийг автоматаар тоглуулна
     if (audioRef.current) {
       audioRef.current.play()
         .then(() => setIsPlaying(true))
@@ -44,18 +44,18 @@ export default function AudioPlayer({
     <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
       <div 
         onClick={togglePlay}
-        title={isPlaying ? "Pause Romantic Music" : "Play Romantic Music"}
+        title={isPlaying ? "Хөгжмийг түр зогсоох" : "Хөгжим тоглуулах"}
         className="h-10 px-3 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shadow-lg border border-white/10 text-white/80 hover:text-white text-xs font-semibold gap-1.5 select-none"
       >
         {isPlaying ? (
           <>
             <Pause className="w-4 h-4 fill-current text-[var(--color-romantic-300)]" />
-            <span className="hidden sm:inline text-[11px]">Music Playing</span>
+            <span className="hidden sm:inline text-[11px]">Хөгжим тоглож байна</span>
           </>
         ) : (
           <>
             <Play className="w-4 h-4 fill-current ml-0.5" />
-            <span className="hidden sm:inline text-[11px]">Play Music</span>
+            <span className="hidden sm:inline text-[11px]">Хөгжим тоглуулах</span>
           </>
         )}
         

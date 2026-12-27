@@ -13,16 +13,16 @@ interface Props {
 }
 
 const PREFERENCES = [
-  { id: 'movie_food', label: '🍿 Movie + Food' },
-  { id: 'walk', label: '🌳 Long Walk' },
-  { id: 'dinner', label: '🍕 Dinner Date' },
-  { id: 'shopping', label: '🛍️ Shopping' },
-  { id: 'cafe', label: '☕ Café + Talking' },
-  { id: 'games', label: '🎮 Games + Fun' },
-  { id: 'photos', label: '📸 Photos Together' },
-  { id: 'evening', label: '🌆 Evening Out' },
-  { id: 'spend_time', label: '🥰 Just Spend Time Together' },
-  { id: 'random', label: '✨ Something Completely Random' },
+  { id: 'movie_food', label: '🍿 Кино үзээд хооллох' },
+  { id: 'walk', label: '🌳 Удаан алхах' },
+  { id: 'dinner', label: '🍕 Хамт оройн хоол идэх' },
+  { id: 'shopping', label: '🛍️ Дэлгүүр хэсэх' },
+  { id: 'cafe', label: '☕ Кофе ууж ярилцах' },
+  { id: 'games', label: '🎮 Хамт тоглож хөгжилдөх' },
+  { id: 'photos', label: '📸 Хамтдаа зураг авахуулах' },
+  { id: 'evening', label: '🌆 Орой гадуур зугаалах' },
+  { id: 'spend_time', label: '🥰 Зүгээр л хамт байх' },
+  { id: 'random', label: '✨ Санаанд орсон зүйлээ хийх' },
 ];
 
 export default function PreferencesScreen({ plan, config, updatePlan, onNext, onBack }: Props) {
@@ -46,14 +46,14 @@ export default function PreferencesScreen({ plan, config, updatePlan, onNext, on
       className="flex flex-col w-full min-h-full pb-24"
     >
       <button onClick={onBack} className="text-[10px] uppercase tracking-widest font-bold opacity-50 mb-6 flex items-center gap-1 self-start p-2 -ml-2 rounded-lg hover:bg-white/10 transition-colors">
-        <ChevronLeft size={16} /> <span className="mt-0.5">BACK</span>
+        <ChevronLeft size={16} /> <span className="mt-0.5">БУЦАХ</span>
       </button>
 
       <div className="text-center space-y-2 mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
-          What do you like, {config.recipientName}? ❤️
+          {config.recipientName}, чи юу хийх дуртай вэ? ❤️
         </h1>
-        <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">tell me honestly 😌</p>
+        <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">Надад чин сэтгэлээсээ хэлээрэй 😌</p>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-6">
@@ -81,7 +81,7 @@ export default function PreferencesScreen({ plan, config, updatePlan, onNext, on
         <textarea
           value={plan.customPreference}
           onChange={(e) => updatePlan({ customPreference: e.target.value })}
-          placeholder="Something else..."
+          placeholder="Өөр санал байвал бичээрэй..."
           className="w-full bg-transparent p-5 outline-none resize-none min-h-[120px] text-white placeholder:text-white/60 font-medium"
         />
       </div>
@@ -98,7 +98,7 @@ export default function PreferencesScreen({ plan, config, updatePlan, onNext, on
               onClick={onNext}
               className="w-full bg-white/20 text-white font-bold py-4 rounded-full shadow-xl hover:bg-white/30 active:scale-95 transition-all text-lg flex items-center justify-center gap-2"
             >
-              Next <ChevronRight size={20} />
+              Цааш <ChevronRight size={20} />
             </button>
           </motion.div>
         )}

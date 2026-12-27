@@ -1,191 +1,115 @@
-# Romantic Date Invitation Template ❤️
+# Болзооны урилгын загвар ❤️
 
-> **This Project is Created by Nikhil Chauhan**
+**Бүтээсэн хүн · Nikhil Chauhan**
 
-An interactive, responsive, and romantic date invitation web application template built with **React**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Motion**.
+Хайртай хүнээ болзоонд урьж, уулзах өдөр, хамт хийх зүйлсээ сонгох цахим урилга. Утас, таблет, компьютерын дэлгэцэд таарна.
 
-Easily customize names, dates, activities, preferences, and WhatsApp confirmation numbers for your special someone!
+## Урилга хэрхэн ажилладаг вэ?
 
----
+- «Үгүй» товч дарах гэхэд зугтаж, муурны зураг болон хошин хариулт солигдоно.
+- «Тийм» гэж хариулахад өнгийн цаас цацарч, болзоогоо төлөвлөх хэсэг нээгдэнэ.
+- Хуанлиас өдөр сонгоод, хамт хийх зүйлсээ тэмдэглэнэ. Жагсаалтад байхгүй саналаа нэмж бичиж болно.
+- «Болзъё» товчийг дарахад WhatsApp дээр төлөвлөгөө бүхий зурвас нээгдэнэ. Илгээхийн өмнө зурвасаа шалгаарай.
+- Арын гэрэлт бөмбөлөг, хөвөх зүрх, тунгалаг самбар, хөдөлгөөнт товчлууруудтай. Баруун дээд булангаас хөгжим тоглуулж, түр зогсоож болно.
 
-## 🌟 Features
+## Компьютер дээрээ ажиллуулах
 
-- **Interactive Runaway "NO" Button**: Playfully dodges clicks and touches with spring physics and funny reaction messages.
-- **Celebration & Confetti**: Vibrant multi-color confetti explosion upon accepting.
-- **Dynamic Date Picker & Calendar**: Interactive month-by-month calendar view with quick presets and heart badge date selection.
-- **Activity & Preferences Selection**: Multi-select activity cards and romantic preference chips + custom input.
-- **WhatsApp Integration**: Sends the completed date plan directly to your WhatsApp with one click.
-- **Persistent Watermark**: Clean, subtle creator attribution (*Created by Nikhil Chauhan*).
-- **In-App Customization & Export**: Change names/dates live in the UI or download a complete standalone ZIP bundle directly from the browser.
-- **Atmospheric Visuals & Audio**: Glowing animated orbs, floating romantic hearts, glassmorphism cards, and background music player.
-
----
-
-## 🚀 Quick Start (Run Locally)
-
-### Prerequisites
-- Node.js (version 18+ recommended)
-- npm, yarn, or pnpm
-
-### Installation & Run
+Node.js болон npm суулгасан байх хэрэгтэй. Төслийн хавтсыг командын мөрөнд нээгээд дараах командуудыг дарааллаар нь ажиллуулна.
 
 ```bash
-# 1. Navigate to the project directory
-cd love-project-public
-
-# 2. Install dependencies
 npm install
-
-# 3. Start local development server
 npm run dev
 ```
 
-Open your browser and navigate to `http://localhost:3000`.
+Хөтөч дээрээ `http://localhost:3000` хаягийг нээнэ.
 
----
+## Урилгаа өөрчлөх
 
-## 🛠️ How to Edit & Personalize
+Зүүн дээд булангийн **Тохиргоо** товчийг дараад нэр, утасны дугаар, болзох өдрөө өөрчилж хадгална. Эдгээр өөрчлөлт тухайн хөтөчид хадгалагдана. **Сэргээх** товч анхны тохиргоог буцаана.
 
-Everything you need to customize is organized in **one central file**:
+Бусдад түгээх хувилбарын анхны утгуудыг [тохиргооны файл](./src/config/dateConfig.ts) дахь `DEFAULT_CONFIG` хэсэгт засна.
 
-📁 [`src/config/dateConfig.ts`](./src/config/dateConfig.ts)
-
-### 1. Change Her Name / Recipient Name
-Open `src/config/dateConfig.ts` and edit `recipientName`:
 ```ts
-export const DEFAULT_CONFIG: DateAppConfig = {
-  recipientName: "Sophia", // 👈 Enter your girlfriend's name here
-  senderName: "Me",
-  ...
-};
+recipientName: "Саруул",
+senderName: "Тэмүүлэн",
+whatsAppNumber: "+97699112233",
+specialDate: "2027-02-14",
 ```
 
-### 2. Change WhatsApp Number
-Replace the default demonstration number (`+919876543210`) with your actual WhatsApp phone number (including country code, without spaces or symbols):
-```ts
-whatsAppNumber: "+1234567890", // 👈 Your WhatsApp number with country code
-```
+- **Нэр** — `recipientName` нь урих хүний нэр, `senderName` нь таны нэр.
+- **WhatsApp дугаар** — Жишээ дугаарыг өөрийн дугаараар солино. Улсын кодыг оруулж, зайгүй бичээрэй.
+- **Болзох өдөр** — Он, сар, өдрийг зураасаар тусгаарлана. Уригдсан хүнээр өдрөө сонгуулах бол `null` гэж үлдээнэ.
+- **Урилгын үг** — `messages` хэсэгт асуулт, баярын мэндчилгээ, баталгаажуулах бичвэрийг засна.
+- **Хөгжим** — `audioUrl` утгад хөгжмийн файлын холбоосыг оруулна.
 
-### 3. Change or Preset a Special Date
-You can set a default date or leave it `null` so she picks it herself in the interactive calendar:
-```ts
-specialDate: "2026-10-24", // 👈 'YYYY-MM-DD' or null
-```
+### Хөдөлгөөнт зураг солих
 
-### 4. Live In-App Customizer
-You can also click the **Customize** (gear icon) button at the top-left of the running web application to change names and phone numbers in real time without writing any code.
+`public/gifs/` хавтсанд шинэ зургаа хуучин зургийн нэрээр хадгална.
 
-### 5. Replacing Images & GIFs
-Reaction GIFs are located in the `public/gifs/` folder:
-- `waiting.gif` - Waiting cat on the opening question screen
-- `yes.gif` - Happy celebration GIF
-- `sad1.gif` / `sad2.gif` - Runaway NO button reaction GIFs
-- `love.gif` - Romantic couple GIF on the smile reflection screen
-- `date.gif`, `excited.gif`, `kiss.gif`, `flowers.gif` - Additional bonus reaction GIFs
+- `waiting.gif` — Хариу хүлээж буй муур
+- `yes.gif` — Зөвшөөрөхөд гардаг баярын зураг
+- `sad1.gif`, `sad2.gif` — «Үгүй» товч руу ойртоход ээлжлэн гардаг зураг
+- `love.gif` — Хосын зураг
+- `date.gif`, `excited.gif`, `kiss.gif`, `flowers.gif` — Нэмэлт зургууд
 
-To replace any GIF, drop your preferred GIF into `public/gifs/` with the same filename.
-
-### 6. Changing Background Music
-Update the `audioUrl` in `src/config/dateConfig.ts`:
-```ts
-audioUrl: "https://your-domain.com/path-to-your-romantic-song.mp3",
-```
-
----
-
-## 📦 Project Structure
+## Төслийн бүтэц
 
 ```text
 love-project-public/
-├── index.html                   # HTML5 entry with floating hearts background
-├── README.md                    # Project documentation & guide
-├── package.json                 # Dependencies & scripts
-├── tsconfig.json                # TypeScript compiler configuration
-├── vite.config.ts               # Vite & Tailwind CSS bundler configuration
-├── export.js                    # Standalone export script (npm run export)
+├── index.html                   # Хөвөх зүрхтэй нүүр хуудас
+├── README.md                    # Төслийн заавар
+├── package.json                 # Сангууд болон командууд
+├── tsconfig.json                # TypeScript тохиргоо
+├── vite.config.ts               # Vite, Tailwind CSS тохиргоо
+├── export.js                    # Хуулбар үүсгэх команд
 ├── public/
-│   └── gifs/                    # Cute reaction GIFs
+│   └── gifs/                    # Хөдөлгөөнт зургууд
 │       ├── waiting.gif
 │       ├── yes.gif
 │       ├── sad1.gif
 │       ├── sad2.gif
 │       └── love.gif
 └── src/
-    ├── App.tsx                  # Core state manager & screen router
-    ├── main.tsx                 # React DOM mount entry
-    ├── types.ts                 # TypeScript data structures & plans
-    ├── constants.ts             # Asset references
-    ├── index.css                # Tailwind CSS, theme tokens & custom animations
+    ├── App.tsx                  # Төлөв ба дэлгэцийн шилжилт
+    ├── main.tsx                 # React эхлүүлэх хэсэг
+    ├── types.ts                 # Төлөвлөгөөний өгөгдлийн төрлүүд
+    ├── constants.ts             # Зургийн замууд
+    ├── index.css                # Загвар ба хөдөлгөөн
     ├── config/
-    │   └── dateConfig.ts        # Central configuration file
+    │   └── dateConfig.ts        # Урилгын үндсэн тохиргоо
     └── components/
-        ├── AskingScreen.tsx           # Opening question with runaway NO button
-        ├── YesCelebrationScreen.tsx   # Confetti celebration screen
-        ├── DateSelectionScreen.tsx    # Interactive calendar picker
-        ├── ActivitySelectionScreen.tsx# Date activity selector
-        ├── PreferencesScreen.tsx      # Romantic preference chips
-        ├── SmileScreen.tsx            # Love reflection screen
-        ├── SummaryScreen.tsx          # Summary & WhatsApp sender
-        ├── AudioPlayer.tsx            # Floating background music player
-        ├── Watermark.tsx              # Persistent creator attribution layer
-        ├── DateModal.tsx              # Quick date picker modal
-        ├── SettingsModal.tsx          # In-app customization modal
-        └── ExportModal.tsx            # Standalone project ZIP generator
+        ├── AskingScreen.tsx           # Эхний асуулт
+        ├── YesCelebrationScreen.tsx   # Баярын дэлгэц
+        ├── DateSelectionScreen.tsx    # Хуанли
+        ├── ActivitySelectionScreen.tsx# Хамт хийх зүйлс
+        ├── PreferencesScreen.tsx      # Дуртай зүйлс
+        ├── SmileScreen.tsx            # Сэтгэлийн үг
+        ├── SummaryScreen.tsx          # Хураангуй ба WhatsApp зурвас
+        ├── AudioPlayer.tsx            # Хөгжим тоглуулагч
+        ├── Watermark.tsx              # Бүтээгчийн нэр
+        ├── DateModal.tsx              # Өдөр сонгох цонх
+        ├── SettingsModal.tsx          # Тохиргооны цонх
+        └── ExportModal.tsx            # ZIP файл татах цонх
 ```
 
----
+## Ашигласан технологи
 
-## 💻 Technologies Used
+- React 19, TypeScript — Дэлгэцийн бүрэлдэхүүн, төлөв, өгөгдлийн төрөл
+- Vite 6, Tailwind CSS 4 — Хөгжүүлэлтийн сервер, загвар, нийтлэх хувилбар
+- Motion, Canvas Confetti — Шилжилт, товчны хөдөлгөөн, баярын эффект
+- Lucide React, Google Fonts — Дүрс тэмдэг болон Plus Jakarta Sans, Caveat үсгийн хэв
+- date-fns — Хуанли, огноо, гаргийн монгол нэр
+- JSZip — Хөтөч дотор ZIP файл үүсгэх хэрэгсэл
 
-- **React 19** - Component architecture and declarative state rendering.
-- **TypeScript** - Strongly typed configuration and props.
-- **Vite 6** - Lightning-fast development server and production bundler.
-- **Tailwind CSS v4** - Modern CSS-first utility design system.
-- **Motion (`motion/react`)** - Spring physics animations, transitions, and gesture controls.
-- **Canvas Confetti** - Particle effects for the acceptance celebration.
-- **Lucide React** - Clean and accessible romantic iconography.
-- **Date-fns** - Lightweight, locale-aware date manipulation and formatting.
-- **JSZip** - In-browser standalone project packaging and export.
-- **Google Fonts** - Typography pairing (*Plus Jakarta Sans* and *Caveat*).
+## Хуулбар үүсгэх, нийтлэх
 
----
+**Татах** товч одоогийн тохиргоо, хөдөлгөөнт зургуудыг ZIP файлд багцална. Эх кодыг бүхэлд нь хуулахын тулд `npm run export` командыг ажиллуулна. Хуулбар `export-dist/` хавтсанд үүснэ.
 
-## 🎨 UI / Design Techniques
+1. Төрлийн алдаа шалгахын тулд `npm run lint` командыг ажиллуулна.
+2. `npm run build` командаар нийтлэх файлуудыг `dist/` хавтсанд үүсгэнэ.
+3. `npm run preview` командаар үр дүнг компьютер дээрээ шалгана.
+4. Vercel дээр GitHub сангаа холбоно. Netlify ашигладаг бол `dist/` хавтсаа Netlify Drop руу чирж оруулна. GitHub Pages дээр GitHub Actions ашиглан нийтэлж болно.
 
-- **Glassmorphism**: Translucent frosted-glass cards with backdrop blur filters and subtle borders.
-- **Dynamic Gradient Orbs**: Eight independently keyframe-animated ambient light spheres.
-- **Floating Hearts**: Continuous CSS particle stream rendered in the background.
-- **Responsive Layout**: Fluid breakpoints catering to small mobile screens, tablets, and large displays.
-- **Spring Physics**: Dynamic physics-based runaway button motion.
-- **Accessible Controls**: Full keyboard navigation, touch support, and reduced-motion fallbacks.
+## Зохиогчийн эрх
 
----
-
-## 🚢 Exporting & Deployment
-
-### In-Browser Export
-Click the **Export** button at the top-left of the running app to download a clean `.zip` archive with all your current custom names, dates, and WhatsApp configuration baked in!
-
-### CLI Export
-Run the following command to generate a clean `export-dist/` standalone directory:
-```bash
-npm run export
-```
-
-### Deploying to Netlify / Vercel / GitHub Pages
-1. Build the production distribution:
-   ```bash
-   npm run build
-   ```
-2. Deploy the generated `dist/` directory to any static hosting provider:
-   - **Vercel**: Import the GitHub repository or use `npx vercel`.
-   - **Netlify**: Drag and drop the `dist/` folder into Netlify Drop.
-   - **GitHub Pages**: Deploy the `dist/` folder via GitHub Actions.
-
----
-
-## 📜 Ownership & License
-
-**This Project is Created by Nikhil Chauhan**
-
-Created with love. Feel free to use and customize this template for your own romantic date proposals! ❤️
+Nikhil Chauhan-ы бүтээсэн энэ загварыг өөрийн болзооны урилгад тохируулан ашиглаж болно. Дэлгэрэнгүй нөхцөлийг [лицензийн файлаас](./LICENSE) харна уу. ❤️

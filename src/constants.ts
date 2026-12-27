@@ -10,5 +10,5 @@ export const GIFS = {
   flowers: '/gifs/flowers.gif'
 };
 
-// Default fallback phone number (configured in src/config/dateConfig.ts)
+// Үндсэн утасны дугаарыг src/config/dateConfig.ts файлд тохируулна
 export const DEFAULT_PHONE_NUMBER = '+919876543210';

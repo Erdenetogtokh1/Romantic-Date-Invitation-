@@ -48,7 +48,7 @@ export default function YesCelebrationScreen({ config, onNext }: Props) {
       <div className="w-full max-w-[240px] aspect-square mb-8 rounded-full overflow-hidden shadow-[0_20px_50px_-10px_rgba(251,111,146,0.2)] ring-8 ring-white/50">
         <img 
           src={GIFS.yes} 
-          alt="Happy cat" 
+          alt="Баярласан муур"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover"
         />
@@ -79,7 +79,7 @@ export default function YesCelebrationScreen({ config, onNext }: Props) {
         onClick={onNext}
         className="bg-[var(--color-romantic-400)] text-white font-bold py-4 px-8 rounded-full shadow-xl shadow-[var(--color-romantic-500)]/40 active:scale-95 flex items-center justify-center gap-2"
       >
-        Okay, now let's plan our day <span>→</span>
+        Одоо болзоогоо төлөвлөе <span>→</span>
       </motion.button>
     </motion.div>
   );

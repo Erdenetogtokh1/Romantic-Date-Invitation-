@@ -16,7 +16,7 @@ export default function DateModal({
   onClose,
   currentDate,
   onSelectDate,
-  title = "Choose Your Special Date ❤️"
+  title = "Болзох өдрөө сонгоорой ❤️"
 }: Props) {
   const [selectedDateStr, setSelectedDateStr] = useState<string>(
     currentDate ? format(new Date(currentDate), 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd')
@@ -51,7 +51,7 @@ export default function DateModal({
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
         className="w-full max-w-md bg-neutral-900/90 border border-white/20 rounded-[28px] p-6 text-white shadow-2xl relative overflow-hidden"
       >
-        {/* Background glow */}
+        {/* Арын гэрэлтүүлэг */}
         <div className="absolute -top-10 -right-10 w-32 h-32 bg-[var(--color-romantic-500)]/20 rounded-full blur-2xl pointer-events-none" />
         
         <div className="flex items-center justify-between mb-4 relative z-10">
@@ -68,13 +68,13 @@ export default function DateModal({
         </div>
 
         <p className="text-sm text-white/70 mb-6 font-medium">
-          Select when you want to plan your romantic date. You can edit this anytime from settings or the calendar.
+          Хэзээ болзохоо сонгоорой. Дараа нь тохиргоо эсвэл хуанлиас өдрөө өөрчилж болно.
         </p>
 
-        {/* Date Input Box */}
+        {/* Огноо оруулах талбар */}
         <div className="space-y-3 mb-6">
           <label className="text-xs font-bold uppercase tracking-wider text-white/50 block">
-            Special Date
+            Болзох өдөр
           </label>
           <div className="relative">
             <input
@@ -87,10 +87,10 @@ export default function DateModal({
           </div>
         </div>
 
-        {/* Quick Presets */}
+        {/* Өдрийн товч сонголтууд */}
         <div className="space-y-2 mb-8">
           <label className="text-xs font-bold uppercase tracking-wider text-white/50 block">
-            Quick Suggestions
+            Шууд сонгох
           </label>
           <div className="grid grid-cols-3 gap-2">
             <button
@@ -98,40 +98,40 @@ export default function DateModal({
               onClick={() => setPreset(0)}
               className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium transition-colors"
             >
-              Today
+              Өнөөдөр
             </button>
             <button
               type="button"
               onClick={() => setPreset(1)}
               className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium transition-colors"
             >
-              Tomorrow
+              Маргааш
             </button>
             <button
               type="button"
               onClick={() => setPreset('weekend')}
               className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium transition-colors flex items-center justify-center gap-1"
             >
-              <Sparkles size={12} className="text-[var(--color-romantic-300)]" /> Weekend
+              <Sparkles size={12} className="text-[var(--color-romantic-300)]" /> Амралтын өдөр
             </button>
           </div>
         </div>
 
-        {/* Action Buttons */}
+        {/* Үйлдлийн товчлуурууд */}
         <div className="flex gap-3">
           <button
             type="button"
             onClick={onClose}
             className="flex-1 py-3.5 rounded-full border border-white/15 hover:bg-white/5 font-semibold text-sm transition-colors text-white/80"
           >
-            Cancel
+            Болих
           </button>
           <button
             type="button"
             onClick={handleSave}
             className="flex-1 py-3.5 rounded-full bg-[var(--color-romantic-400)] hover:bg-[var(--color-romantic-500)] font-bold text-sm text-white shadow-lg shadow-[var(--color-romantic-500)]/30 transition-all flex items-center justify-center gap-2 active:scale-95"
           >
-            <Check size={18} /> Confirm Date
+            <Check size={18} /> Батлах
           </button>
         </div>
       </motion.div>

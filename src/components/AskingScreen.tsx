@@ -16,13 +16,13 @@ export default function AskingScreen({ config, onYes }: Props) {
   const controls = useAnimation();
 
   const NO_MESSAGES = [
-    "Are you sure? 🥺",
-    `${config.recipientName}… seriously? 😭`,
-    "Please reconsider 😭❤️",
-    "My heart just dropped…",
-    "That button seems shy 😂",
-    "NO is currently unavailable 😌",
-    "Try again… if you dare 😭"
+    "Итгэлтэй байна уу? 🥺",
+    `${config.recipientName}… нээрээ юу? 😭`,
+    "Дахиад нэг бодоод үзээч 😭❤️",
+    "Зүрх палхийчихлээ…",
+    "Энэ товч ичээд байх шиг байна 😂",
+    "«Үгүй» товч түр амарч байна 😌",
+    "Зориг хүрвэл дахиад оролдоод үз… 😭"
   ];
 
   const handleNoInteraction = (e: React.MouseEvent | React.TouchEvent) => {
@@ -45,7 +45,7 @@ export default function AskingScreen({ config, onYes }: Props) {
   };
 
   const currentGif = noCount === 0 ? GIFS.waiting : (noCount % 2 === 0 ? GIFS.sad2 : GIFS.sad1);
-  const currentMessage = noCount === 0 ? "Think carefully… 😌" : NO_MESSAGES[(noCount - 1) % NO_MESSAGES.length];
+  const currentMessage = noCount === 0 ? "Сайн бодоорой… 😌" : NO_MESSAGES[(noCount - 1) % NO_MESSAGES.length];
 
   return (
     <motion.div 
@@ -58,7 +58,7 @@ export default function AskingScreen({ config, onYes }: Props) {
       <div className="w-full max-w-[240px] aspect-square mb-6 mx-auto relative flex items-center justify-center">
         <img 
           src={currentGif} 
-          alt="Cute cat reaction" 
+          alt="Хөөрхөн муурны царай"
           className="w-full h-full object-contain pointer-events-none select-none"
         />
       </div>
@@ -68,7 +68,7 @@ export default function AskingScreen({ config, onYes }: Props) {
       </p>
 
       <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 leading-tight">
-        My Dear {config.recipientName},<br/>{config.messages.questionTitle}
+        {config.recipientName},<br/>{config.messages.questionTitle}
       </h2>
       
       <p className="font-handwriting text-lg text-center opacity-80 px-8 h-6 text-white/80 mb-8">
@@ -80,7 +80,7 @@ export default function AskingScreen({ config, onYes }: Props) {
           onClick={onYes}
           className="repo-btn yes-btn flex-1 max-w-[120px] font-bold"
         >
-          YES ❤️
+          Тийм ❤️
         </button>
         
         <motion.button
@@ -91,13 +91,13 @@ export default function AskingScreen({ config, onYes }: Props) {
           className="repo-btn no-btn absolute right-0 sm:right-10 flex-1 max-w-[120px] font-bold bg-white/10 text-white/80 border-white/10"
           style={noCount === 0 ? { position: 'relative', right: 'auto' } : { position: 'absolute', zIndex: 50 }}
         >
-          NO 🥺
+          Үгүй 🥺
         </motion.button>
       </div>
       
       {noCount > 10 && (
         <p className="font-handwriting text-lg text-white/70 mt-12 text-center">
-          Okay okay… you can say no 😭 (just kidding, you can't)
+          За за… «Үгүй» гэж болно оо 😭 (Тоглосон юм аа, болохгүй шүү!)
         </p>
       )}
     </motion.div>

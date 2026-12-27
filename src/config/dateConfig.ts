@@ -1,38 +1,38 @@
 /**
  * ============================================================================
- * LOVE PROJECT - ROMANTIC DATE INVITATION CONFIGURATION
- * Created by Nikhil Chauhan
+ * БОЛЗООНЫ УРИЛГЫН ТОХИРГОО
+ * Бүтээсэн хүн · Nikhil Chauhan
  * ============================================================================
  * 
- * Edit the values below to personalize this date invitation for your special someone!
+ * Доорх утгуудыг өөрчилж хайртай хүндээ зориулсан урилга бэлдээрэй.
  * 
- * You can also change these values live in the app using the floating Settings icon.
+ * Нэр, дугаар, өдрийг урилгын тохиргооноос бас өөрчилж болно.
  */
 
 export interface DateAppConfig {
-  /** The name of your girlfriend / special someone */
+  /** Урих хүний нэр */
   recipientName: string;
 
-  /** Your name (used in summary or signatures) */
+  /** Илгээгчийн нэр */
   senderName: string;
 
   /** 
-   * WhatsApp number for sending the final date confirmation message.
-   * Include country code (e.g. +919876543210 or +1234567890).
-   * Default is a public demonstration number.
+   * Болзооны төлөвлөгөөг хүлээн авах WhatsApp дугаар.
+   * Улсын кодыг оруулна. Жишээ нь +97699112233.
+   * Анхны дугаар нь жишээ юм.
    */
   whatsAppNumber: string;
 
   /** 
-   * Default Special Date in 'YYYY-MM-DD' format (optional).
-   * If left null, the app prompts for date selection.
+   * Болзох өдрийг он-сар-өдөр хэлбэрээр зааж болно.
+   * Утгыг null хэвээр үлдээвэл уригдсан хүн өдрөө сонгоно.
    */
   specialDate: string | null;
 
-  /** Optional background music audio stream URL */
+  /** Арын хөгжмийн холбоос */
   audioUrl: string;
 
-  /** Custom message headers & texts */
+  /** Урилгын гарчиг, бичвэрүүд */
   messages: {
     questionTitle: string;
     questionSubtitle: string;
@@ -46,43 +46,61 @@ export interface DateAppConfig {
 }
 
 export const DEFAULT_CONFIG: DateAppConfig = {
-  recipientName: "Your Special Someone",
-  senderName: "Me",
-  // Public demonstration WhatsApp number (Replace with your real number):
+  recipientName: "Хайрт минь",
+  senderName: "Би",
+  // Жишээ дугаарыг өөрийн WhatsApp дугаараар солино.
   whatsAppNumber: "+919876543210",
   specialDate: null,
   audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
   messages: {
-    questionTitle: "Will you meet me? ❤️",
-    questionSubtitle: "A tiny question for you...",
-    celebrationTitle: "Yayyyy... 🥹❤️",
-    celebrationSubtitle: "I was secretly hoping you'd say yes.",
-    quoteTitle: "Esa hi kya\nmeri jaan? ❤️",
-    quoteSubtitle: "One little thing...",
-    confirmedTitle: "It's a date! ❤️",
-    confirmedSubtitle: "Now I have something to look forward to. 🥹"
+    questionTitle: "Надтай болзоонд явах уу? ❤️",
+    questionSubtitle: "Чамаас нэг юм асууя...",
+    celebrationTitle: "Ямар гоё вэ! 🥹❤️",
+    celebrationSubtitle: "Чамайг зөвшөөрөөсэй гэж битүүхэн хүсэж байлаа.",
+    quoteTitle: "Нээрээ шүү,\nхайрт минь! ❤️",
+    quoteSubtitle: "Бас нэг зүйл...",
+    confirmedTitle: "Болзохоор тохирлоо! ❤️",
+    confirmedSubtitle: "Уулзах өдрөө тэсэн ядан хүлээж байна. 🥹"
   }
 };
 
 const STORAGE_KEY = 'love_project_custom_config';
 
 /**
- * Loads current configuration, prioritizing user custom settings from localStorage
+ * Хөтөчид хадгалсан тохиргоог эхэлж уншина.
  */
 export function getAppConfig(): DateAppConfig {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+      const previous = JSON.parse(saved);
+      const config = { ...DEFAULT_CONFIG, ...previous };
+      if (config.recipientName === 'Your Special Someone') config.recipientName = DEFAULT_CONFIG.recipientName;
+      if (config.senderName === 'Me') config.senderName = DEFAULT_CONFIG.senderName;
+      const oldMessages = {
+        "questionTitle": "Will you meet me? ❤️",
+        "questionSubtitle": "A tiny question for you...",
+        "celebrationTitle": "Yayyyy... 🥹❤️",
+        "celebrationSubtitle": "I was secretly hoping you'd say yes.",
+        "quoteTitle": "Esa hi kya\nmeri jaan? ❤️",
+        "quoteSubtitle": "One little thing...",
+        "confirmedTitle": "It's a date! ❤️",
+        "confirmedSubtitle": "Now I have something to look forward to. 🥹"
+      };
+      config.messages = { ...DEFAULT_CONFIG.messages, ...previous.messages };
+      for (const key of Object.keys(oldMessages) as (keyof typeof oldMessages)[]) {
+        if (config.messages[key] === oldMessages[key]) config.messages[key] = DEFAULT_CONFIG.messages[key];
+      }
+      return config;
     }
   } catch (e) {
-    console.warn("Could not load config from localStorage", e);
+    console.warn("Хадгалсан тохиргоог уншиж чадсангүй", e);
   }
   return DEFAULT_CONFIG;
 }
 
 /**
- * Saves modified configuration to localStorage
+ * Өөрчилсөн тохиргоог хөтөчид хадгална.
  */
 export function saveAppConfig(newConfig: Partial<DateAppConfig>): DateAppConfig {
   const current = getAppConfig();
@@ -90,19 +108,19 @@ export function saveAppConfig(newConfig: Partial<DateAppConfig>): DateAppConfig 
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   } catch (e) {
-    console.warn("Could not save config to localStorage", e);
+    console.warn("Тохиргоог хадгалж чадсангүй", e);
   }
   return updated;
 }
 
 /**
- * Resets configuration back to defaults
+ * Анхны тохиргоог сэргээнэ.
  */
 export function resetAppConfig(): DateAppConfig {
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch (e) {
-    console.warn("Could not reset config", e);
+    console.warn("Тохиргоог сэргээж чадсангүй", e);
   }
   return DEFAULT_CONFIG;
 }

@@ -1,3 +1,4 @@
+import { mn } from 'date-fns/locale/mn';
 import { motion } from 'motion/react';
 import { ChevronLeft, CalendarHeart, MapPin, Heart } from 'lucide-react';
 import { format } from 'date-fns';
@@ -14,20 +15,20 @@ interface Props {
 }
 
 export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset }: Props) {
-  const formattedDate = plan.date ? format(new Date(plan.date), 'EEEE, MMMM do, yyyy') : 'TBD';
+  const formattedDate = plan.date ? format(new Date(plan.date), 'yyyy оны M-р сарын d, EEEE', { locale: mn }) : 'Товлоогүй';
   
   const activitiesStr = plan.activities.length 
-    ? plan.activities.map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(' & ') 
-    : 'Something fun';
+    ? plan.activities.map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(', ')
+    : 'Хөгжилтэй зүйл';
 
   const formatMessage = () => {
-    const text = `Chalo date pr chalein!!!!! ❤️\n\n📅 Date: ${formattedDate}\n📍 Plan: ${activitiesStr}\n🥰 I like: ${plan.preferences.join(', ')}${plan.customPreference ? `\n✨ And also: ${plan.customPreference}` : ''}`;
+    const text = `Хоёулаа болзъё! ❤️\n\n📅 Өдөр: ${formattedDate}\n📍 Төлөвлөгөө: ${activitiesStr}\n🥰 Миний дуртай зүйлс: ${plan.preferences.join(', ')}${plan.customPreference ? `\n✨ Бас ${plan.customPreference}` : ''}`;
     return encodeURIComponent(text);
   };
 
   const handleConfirm = () => {
     onConfirm();
-    // Use cleaned phone number
+    // Утасны дугаарын зөвхөн цифрүүдийг ашиглана
     const cleanPhone = config.whatsAppNumber.replace(/[^0-9]/g, '');
     setTimeout(() => {
       window.open(`https://wa.me/${cleanPhone}?text=${formatMessage()}`, '_blank');
@@ -42,12 +43,12 @@ export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset
       className="flex flex-col w-full min-h-full pb-24"
     >
       <button onClick={onBack} className="text-[10px] uppercase tracking-widest font-bold opacity-50 mb-6 flex items-center gap-1 self-start p-2 -ml-2 rounded-lg hover:bg-white/10 transition-colors">
-        <ChevronLeft size={16} /> <span className="mt-0.5">BACK</span>
+        <ChevronLeft size={16} /> <span className="mt-0.5">БУЦАХ</span>
       </button>
 
       <div className="text-center space-y-2 mb-8">
         <h1 className="text-3xl font-bold leading-tight">
-          Our Plan ❤️
+          Бидний төлөвлөгөө ❤️
         </h1>
         <p className="font-handwriting text-xl text-[var(--color-romantic-300)]">
           {config.recipientName} + {config.senderName}
@@ -60,7 +61,7 @@ export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset
             <CalendarHeart size={20} />
           </div>
           <div>
-            <p className="text-xs font-bold text-white/60 mb-1">Date</p>
+            <p className="text-xs font-bold text-white/60 mb-1">Өдөр</p>
             <p className="font-bold text-base">{formattedDate}</p>
           </div>
         </div>
@@ -72,7 +73,7 @@ export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset
             <MapPin size={20} />
           </div>
           <div>
-            <p className="text-xs font-bold text-white/60 mb-1">Plan</p>
+            <p className="text-xs font-bold text-white/60 mb-1">Төлөвлөгөө</p>
             <p className="font-bold text-base">{activitiesStr}</p>
           </div>
         </div>
@@ -84,11 +85,11 @@ export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset
             <Heart size={20} />
           </div>
           <div>
-            <p className="text-xs font-bold text-white/60 mb-2">{config.recipientName} Likes</p>
+            <p className="text-xs font-bold text-white/60 mb-2">Чиний дуртай зүйлс</p>
             <div className="flex flex-wrap gap-2 mt-1">
               {plan.preferences.map(p => (
                 <span key={p} className="text-xs bg-white/10 border border-white/10 px-3 py-1.5 rounded-full font-bold">
-                  {p.replace(/[^a-zA-Z\s]/g, '').trim()}
+                  {p.replace(/^\S+\s+/u, '')}
                 </span>
               ))}
               {plan.customPreference && (
@@ -102,7 +103,7 @@ export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset
       </div>
 
       <div className="text-center space-y-2 mb-12">
-        <h2 className="text-2xl font-bold">Looks like we have a plan. 🥹</h2>
+        <h2 className="text-2xl font-bold">Ингээд болзоогоо төлөвлөчихлөө. 🥹</h2>
       </div>
 
       <motion.div 
@@ -114,13 +115,13 @@ export default function SummaryScreen({ plan, config, onConfirm, onBack, onReset
           onClick={handleConfirm}
           className="w-full bg-[var(--color-romantic-400)] text-white font-bold py-4 rounded-full shadow-xl shadow-[var(--color-romantic-500)]/30 active:scale-95 transition-all text-lg"
         >
-          It's a Date ❤️
+          Болзъё ❤️
         </button>
         <button 
           onClick={onReset}
           className="text-xs font-bold text-white/60 hover:text-white/80 transition-colors py-2"
         >
-          Wait, I want to change something
+          Түр хүлээгээрэй, нэг зүйл өөрчилье
         </button>
       </motion.div>
     </motion.div>

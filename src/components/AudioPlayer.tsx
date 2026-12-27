@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 
 const START_SECONDS = 14;
@@ -11,6 +11,22 @@ export default function AudioPlayer({ audioUrl }: Props) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const startAutomatically = () => {
+      if (audio.paused) play(audio);
+    };
+
+    if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      startAutomatically();
+    } else {
+      audio.addEventListener('loadedmetadata', startAutomatically, { once: true });
+      return () => audio.removeEventListener('loadedmetadata', startAutomatically);
+    }
+  }, [audioUrl]);
 
   const play = (audio: HTMLAudioElement, restart = false) => {
     if (restart || audio.currentTime < START_SECONDS) {
@@ -69,7 +85,7 @@ export default function AudioPlayer({ audioUrl }: Props) {
         ref={audioRef}
         src={audioUrl}
         preload="metadata"
-        onLoadedMetadata={event => play(event.currentTarget, true)}
+        
         onEnded={event => play(event.currentTarget, true)}
         onPlaying={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
